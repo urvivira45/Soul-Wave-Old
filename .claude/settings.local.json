@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p '/Applications/Soul Wave Landing Page/.claude')",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(file '/Applications/Soul Wave Landing Page/images/'*.jpg '/Applications/Soul Wave Landing Page/images/'*.png)",
+      "Bash(sips -s format jpeg hero.jpg --out hero_new.jpg)",
+      "Bash(sips -s format jpeg founder.jpg --out founder_new.jpg)",
+      "Bash(sips -s format jpeg closing.jpg --out closing_new.jpg)"
+    ]
+  }
+}
