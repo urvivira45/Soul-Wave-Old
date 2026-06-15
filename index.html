@@ -315,6 +315,14 @@
       box-shadow: 0 8px 24px rgba(42,157,143,0.28);
     }
     .btn-lg { padding: 18px 48px; font-size: 1.05rem; }
+    .subtle-link {
+      color: #2A9D8F;
+      text-decoration: underline;
+      text-decoration-color: rgba(42,157,143,0.35);
+      text-underline-offset: 3px;
+      font-weight: inherit;
+    }
+    .subtle-link:hover { text-decoration-color: #2A9D8F; }
 
     /* ─── WAVE DIVIDERS ────────────────────────────────────────── */
     .wave-bottom {
@@ -327,6 +335,32 @@
       z-index: 2;
     }
     .wave-bottom svg { display: block; width: 100%; }
+
+    /* ─── TOP BAR ─────────────────────────────────────────────── */
+    .top-bar {
+      background: #FDFBE6;
+      text-align: center;
+      padding: 10px 24px;
+      letter-spacing: 0.02em;
+    }
+    .top-bar-brand {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 0.9rem;
+      color: #2A9D8F;
+    }
+    .top-bar-dot {
+      font-family: 'Jost', sans-serif;
+      color: #3E3E3E;
+      padding: 0 6px;
+      opacity: 0.45;
+    }
+    .top-bar-tagline {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.9rem;
+      color: #3E3E3E;
+      font-weight: 400;
+      font-style: italic;
+    }
 
     /* ─── HERO ─────────────────────────────────────────────────── */
     .hero {
@@ -480,6 +514,20 @@
       font-size: 1.08rem;
       font-weight: 600;
       color: #3E3E3E;
+    }
+    .pain-highlight {
+      background: #FFF99F;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+    .pain-signature {
+      font-family: 'Libre Baskerville', serif;
+      font-style: italic;
+      color: #2A9D8F;
+      font-size: 1.1rem;
+      font-weight: 400;
+      margin-top: 2em;
+      margin-bottom: 0;
     }
     .pain-blob {
       background: #F8F3B0;
@@ -810,6 +858,14 @@
       margin-bottom: 36px;
     }
     .product-cta { text-align: center; }
+    .more-designs-note {
+      text-align: center;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.9rem;
+      color: #7A7A7A;
+      font-style: italic;
+      margin: 20px 0 36px;
+    }
 
     /* ─── SECTION 5 — FOUNDER ──────────────────────────────────── */
     .founder {
@@ -1258,6 +1314,14 @@
 </head>
 <body>
 
+<div class="top-bar" aria-hidden="true">
+  <div style="text-align: center;">
+    <img src="images/soul-wave-brand-toolkit.jpg"
+    alt="Soul Wave"
+    style="height: 40px; width: auto; display: inline-block;">
+  </div>
+</div>
+
 <!-- ═══════════════════════════════════════════════════════════
      HERO
 ═══════════════════════════════════════════════════════════ -->
@@ -1268,8 +1332,7 @@
       <h1>
         A little corner of calm, in a life that won't slow down
       </h1>
-      <p class="hero-sub">When was the last time you felt truly restored?</p>
-      <p class="hero-sub" style="margin-top: 12px;"><strong>Soul Wave</strong> is a beginner-friendly DIY Punch Needle Kit that comes with everything inside. We guide you through video tutorials and real WhatsApp support, so slowing down actually feels effortless.</p>
+      <p class="hero-sub" style="margin-top: 12px;"><strong>Soul Wave</strong> is a <a href="#designs" class="subtle-link">beginner-friendly DIY Punch Needle Kit</a> that comes with everything inside. We guide you through video tutorials and real WhatsApp support, so slowing down actually feels effortless.</p>
       <div class="hero-btn-wrap">
         <a href="https://wa.me/919082079985?text=Hi%2C%20I%20want%20to%20order%20a%20Soul%20Wave%20punch%20needle%20kit" target="_blank" class="btn btn-lg">Get My Kit</a>
       </div>
@@ -1306,62 +1369,20 @@
 ═══════════════════════════════════════════════════════════ -->
 <section class="pain-point" id="pain" aria-label="Pain Point">
   <div class="container">
-    <div class="pain-inner">
-      <div class="pain-left">
-        <h2>When Did Your Breaks Stop Feeling Like <span class="squiggle">Actual Breaks?</span></h2>
-        <p>You close the laptop, put the phone down, and tell yourself this time you'll actually rest.</p>
-        <p>But the noise follows you. The to-do list finds you. And somehow even your downtime starts to feel like something you have to get right.</p>
-        <p>There's a different kind of rest. One that doesn't ask you to optimise yourself, fix yourself, or be productive.</p>
-        <p>Just something small, creative, and hands-on. Something your hands can lead and your mind can quietly follow.</p>
-        <p class="wave-intro"><strong>Soul Wave</strong> is that. 🌊</p>
-      </div>
-      <div class="pain-blob">
-        <div class="pain-blob-text">
-          <span class="not">Not to be productive</span>
-          <span class="not">Not to be perfect</span>
-          <span style="margin-top:12px; font-size:1.2rem;">But simply to</span>
-          <span>slow down, breathe,</span>
-          <span>create, and</span>
-          <span style="font-size:1.5rem; font-weight:700; color:#3E3E3E; font-style:normal; margin-top:6px;">weave your peace.</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Wave → Mission -->
-  <div class="wave-bottom">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 90" preserveAspectRatio="none">
-      <path d="M0,20 C360,90 720,0 1080,50 C1260,75 1360,35 1440,55 L1440,90 L0,90 Z" fill="#FEF3FF"/>
-    </svg>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════
-     SECTION 2 — MISSION
-═══════════════════════════════════════════════════════════ -->
-<section class="mission" id="mission" aria-label="Our Mission">
-  <div class="mission-dots" aria-hidden="true">
-    <span></span><span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span><span></span>
-  </div>
-  <div class="container">
-    <div class="mission-quote-wrap">
-      <div class="mission-bg-quote" aria-hidden="true">"</div>
-      <blockquote class="mission-quote">
-        "Stress is a problem, but<br />
-        <em>managing it shouldn't be.</em>"
-      </blockquote>
-      <p class="mission-sub">
-        That's why <strong>Soul Wave</strong> exists, to make slowing down <strong>simple, accessible,</strong> and something you actually look forward to.
-      </p>
+    <div class="pain-left" style="max-width: 620px; margin: 0 auto; text-align: center;">
+      <h2>When was the last time you felt fully restored?</h2>
+      <p>Whether life is loud and packed, or you're in a new chapter trying to find your rhythm...</p>
+      <p>Those small breaks for yourself have a way of slipping away first.</p>
+      <p><strong>Soul Wave</strong> is <span class="pain-highlight">that moment back.</span></p>
+      <p>A small DIY punch needle kit, something colourful and entirely yours to create.</p>
+      <p class="pain-signature">Weave your peace.</p>
     </div>
   </div>
 
   <!-- Wave → Why Punch Needle -->
   <div class="wave-bottom">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 90" preserveAspectRatio="none">
-      <path d="M0,60 C300,0 600,90 900,40 C1100,10 1280,70 1440,30 L1440,90 L0,90 Z" fill="#EEF9F9"/>
+      <path d="M0,20 C360,90 720,0 1080,50 C1260,75 1360,35 1440,55 L1440,90 L0,90 Z" fill="#EEF9F9"/>
     </svg>
   </div>
 </section>
@@ -1380,12 +1401,12 @@
       </div>
       <div class="why-card">
         <div class="why-icon">🌿</div>
-        <h3>Focus Sharpens</h3>
+        <h3>Sharper Focus</h3>
         <p>Repetitive motion gives your mind one simple thing to hold onto, gently pulling you out of mental noise.</p>
       </div>
       <div class="why-card">
         <div class="why-icon">🌊</div>
-        <h3>Burnout Eases</h3>
+        <h3>Burnout Relief</h3>
         <p>No pressure to be productive or perfect. Just a few minutes of making something with your own hands, and somehow the weight of the day starts to feel a little lighter.</p>
       </div>
       <div class="why-card">
@@ -1496,7 +1517,7 @@
   <div class="container">
     <h2>Choose a Project to Slow Down With 🌊</h2>
 
-    <div class="design-cards">
+    <div class="design-cards" id="designs">
       <div class="design-card">
         <a href="https://wa.me/c/919082079985" target="_blank" aria-label="View Butterfly Bloom in WhatsApp catalogue">
           <img src="images/design1.jpg" alt="Soul Wave Butterfly Bloom punch needle kit India" class="design-card-img" />
@@ -1516,6 +1537,8 @@
         <div class="design-card-label">Mountain Escape</div>
       </div>
     </div>
+
+    <p class="more-designs-note">More designs on the way 🌊</p>
 
     <a href="https://wa.me/c/919082079985" target="_blank" rel="noopener">
       <img src="images/kitcontents.jpg" alt="Soul Wave punch needle kit contents everything included India" class="kit-contents-img" style="cursor: pointer;" />
@@ -1590,14 +1613,13 @@
       </div>
       <div class="founder-note">
         <h2>A Note From Urvi, Founder of Soul Wave 🌊</h2>
-        <p>I'm a big-city girl who lives through the deadlines, the long commutes, the constant hustle, and the quiet burnout that comes with life.</p>
-        <p>During one of my harder phases, I realised "stress is common, but how one handles it is what truly makes the difference." And during this journey I found my calm in punch needle and hand embroidery.</p>
-        <p>Not as some big art project, but just a small, colourful, soothing thing I could pick up whenever my mind needed a break.</p>
-        <p>It helped me slow down, feel more present, and honestly, just breathe a little without pressure to constantly one up.</p>
+        <p>During one of my harder phases, weekends didn't help and quiet evenings still felt loud inside my head. I couldn't walk away from everything, but I knew something had to give.</p>
+        <p>That's when I understood something: stress is common, but how we handle it is what truly makes the difference.</p>
+        <p>And during that journey, I found my calm in punch needle and hand embroidery. Not as some big art project, but just a small, colourful, soothing thing I could pick up whenever my mind needed a break.</p>
+        <p>It helped me slow down, feel more present, and honestly, just breathe a little.</p>
         <p>That's exactly why I created <strong>Soul Wave</strong>.</p>
         <p>I genuinely hope this gives you a moment that feels lighter than before. 🤍</p>
         <div class="founder-signature">Urvi</div>
-        <a href="https://wa.me/919082079985?text=Hi%2C%20I%20want%20to%20order%20a%20Soul%20Wave%20punch%20needle%20kit" target="_blank" class="btn">Get My Kit</a>
       </div>
     </div>
   </div>
@@ -1672,7 +1694,8 @@
   <div class="closing-bg" role="img" aria-label="Soul Wave punch needle kit calming creative activity India"></div>
   <div class="closing-content">
     <h2>A Small Break Can Change<br />How a Day Feels 🌊</h2>
-    <p>We all deserve a few minutes each day to slow down, let go of perfection, and simply exist for a while. <strong>Soul Wave</strong> helps make that easier… <span style="white-space: nowrap;">one creative break at a time</span> 🤍</p>
+    <p>We all deserve a few minutes each day to slow down and simply exist for a while...</p>
+    <p>One creative break at a time 🤍</p>
     <a href="https://wa.me/919082079985?text=Hi%2C%20I%20want%20to%20order%20a%20Soul%20Wave%20punch%20needle%20kit" target="_blank" class="btn btn-lg">Get My Kit</a>
     <span class="closing-shipping">✨ Free shipping PAN India on all kits</span>
   </div>
