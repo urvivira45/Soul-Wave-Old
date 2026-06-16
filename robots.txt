@@ -1,0 +1,26 @@
+# robots.txt — Soul Wave (https://www.soulwave.co.in)
+
+# Traditional search engines
+User-agent: *
+Allow: /
+
+# AI / answer engines (GEO) — explicitly welcomed
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://www.soulwave.co.in/sitemap.xml
