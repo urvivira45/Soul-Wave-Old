@@ -4,8 +4,12 @@ Updated 16 October 2026. Replaces the 13 October version, which had gone out
 of date and had two things wrong in it (it claimed there were no abandoned
 cart templates and no webhook; both were wrong, you caught both).
 
-**Where we are: 21 of 34 jobs closed. 13 open, and 4 of those are yours, not
-mine.**
+**Where we are: 25 of 32 jobs closed. 7 open.**
+
+Four things came off this list on 16 Oct after checking rather than assuming:
+Aggregated Event Measurement (Meta retired the setting), the Razorpay email
+setting (checked with Razorpay), the Google Sheet (was broken, now fixed), and
+the latest-kits block (built).
 
 ---
 
@@ -62,7 +66,13 @@ mine.**
       recorded, and the welcome email counts as their first touch, so the
       1 hour email is skipped and 24 and 72 follow
 - [x] Saturday 16:00 check-in queue, cut off Wednesday
-- [x] Google Sheet logging layer
+- [x] Google Sheet logging layer. Fixed 16 Oct: rows had never been reaching
+      it. The posts were sent without waiting for a reply, which looked free
+      and meant they were quietly dropped. Now sent after the page is
+      delivered, and failures are recorded instead of vanishing
+- [x] Latest-kits block in E5 and E8, 16 Oct: the three kits last updated,
+      whatever they are that day. Not new products. The E5 button now also
+      applies the credit code instead of asking for it to be typed
 
 ---
 
@@ -93,14 +103,20 @@ mine.**
 
 ### Yours
 
-10. **Meta**: set the Aggregated Event Measurement priority order, and set the
-    dataset category, which is still None.
-11. **Razorpay**: rotate the key pair once. Eight characters of the secret
-    went into a chat transcript on 13 October.
-12. **Razorpay**: confirm "Collect email from customers" is ON. It was off,
-    and without it Magic Checkout returns no email, which breaks the
-    abandoned cart for everyone who is not a club member.
-13. **Confirm the Google Sheet** received the two test rows.
+10. **Razorpay**: rotate the key pair once. Eight characters of the secret
+    went into a chat transcript on 13 October. The only one left that needs
+    your hands.
+
+### Settled on 16 Oct, nothing to do
+
+- **Aggregated Event Measurement.** The page would not load for you because
+  Meta removed it. The June 2025 change dropped the need to rank or limit
+  events, and the tab went with it. Nothing to configure. Sources conflict on
+  whether some accounts still show a panel, and none of them is official Meta
+  documentation, so if the tab ever does appear for you, Purchase goes first.
+- **Razorpay "Collect email from customers".** You checked this with Razorpay
+  directly. Closed.
+- **Dataset category** in Meta: part of the same retired flow.
 
 ### Decisions still open
 
