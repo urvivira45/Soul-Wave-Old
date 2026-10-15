@@ -107,6 +107,37 @@ the latest-kits block (built).
     went into a chat transcript on 13 October. The only one left that needs
     your hands.
 
+### Audited 16 Oct, after installing the copy
+
+Checked the machinery rather than my notes, because three days of building
+had gone in without a sweep.
+
+Healthy: all four order emails registered, wc-dispatched registered, 65
+internal links all returning 200, no PHP fatals, nothing in the error logs,
+no password field anywhere on the account page, GA4 and Pixel and Clarity
+each initialising exactly once behind the consent gate, ViewContent and
+view_item both carrying value and currency.
+
+- [x] **WP-Cron verified working.** DISABLE_WP_CRON is true, so WordPress
+      never runs jobs on page loads and something external must call
+      wp-cron.php. Proved it does: a one-off probe event was scheduled and
+      had been run and cleared when checked. Jobs run 11 to 30 minutes late,
+      which is what an external cron on a 15 or 30 minute cycle looks like,
+      and harmless for everything we have: abandoned cart at 1h, 24h and 72h,
+      E4 at 48 hours, E5 on day 75. Worth re-checking if that external cron
+      is ever removed, because every timed email depends on it.
+- [x] **Leftover test data cleaned.** One test user and three orphaned 100
+      rupee coupons from my own testing on 14 Oct, all locked to
+      asha@example.test and unused. Deleted. Back to zero orders, zero
+      abandoned rows, one real customer.
+
+Still open from the audit:
+
+- [ ] **xmlrpc.php is open and linked from every page.** Not broken, but it
+      is the usual route for password guessing at volume, and ad traffic is
+      about to arrive. Small job, worth doing before ads.
+- [ ] **Uptime monitoring**, still not set up. Listed below as well.
+
 ### Settled on 16 Oct, nothing to do
 
 - **Aggregated Event Measurement.** The page would not load for you because
