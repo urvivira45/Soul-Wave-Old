@@ -131,12 +131,23 @@ view_item both carrying value and currency.
       asha@example.test and unused. Deleted. Back to zero orders, zero
       abandoned rows, one real customer.
 
-Still open from the audit:
+Closed from the audit, same day:
 
-- [ ] **xmlrpc.php is open and linked from every page.** Not broken, but it
-      is the usual route for password guessing at volume, and ad traffic is
-      about to arrive. Small job, worth doing before ads.
-- [ ] **Uptime monitoring**, still not set up. Listed below as well.
+- [x] **XML-RPC closed.** Off, no longer advertised in the head or headers,
+      and requests refused with a 403 at the door. Verified from outside: the
+      POST returns 403 and all four key pages still return 200.
+- [x] **Store credit could pay twice.** The first-order check compared order
+      dates, which broke when a later order completed before an earlier one.
+      It now asks whether that address has already been given a credit.
+      Tested three ways, one credit every time.
+- [x] **Every check-in WhatsApp link was broken.** The Saturday queue built
+      wa.me links with no country code, which WhatsApp rejects. Fixed.
+- [x] **Gift recipients.** W4 asked for their number and there was nowhere to
+      put it. There is now, and the check-ins follow the gift.
+
+Still open:
+
+- [ ] **Uptime monitoring.** Needs Urvi's own account, 5 minutes.
 
 ### Settled on 16 Oct, nothing to do
 
