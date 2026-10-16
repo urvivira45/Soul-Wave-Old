@@ -53,9 +53,10 @@ two copies of the same section.
 
 ## 3. Kits page
 
-Remove the reviews slider and the reels strip from this page. **Worth saying
-plainly: those are the two blocks you asked me to add to this page earlier
-today.** I will take them out; they stay on the homepage and product pages.
+**Done, 16 Oct.** The reviews slider and the reels strip are off this page.
+They came from item 4 of the previous brief and were never there before
+that. Both stay on the homepage and the product pages. Verified: gone from
+the kits page, still present on the homepage.
 
 Grid becomes 4 per row on desktop, 3 on tablet, 2 on mobile, equal card
 heights, Combo first then the designs. All four products sit in one row on
@@ -131,12 +132,12 @@ picked, two picked.
 
 ---
 
-## Two things to confirm
+## Both confirmations answered, 16 Oct
 
-1. **The kits page reviews and reels** are the blocks added earlier today.
-   Removing them is item 3, so I am taking them out unless you say otherwise.
+1. **The kits page reviews and reels**: removed. Done ahead of the rest,
+   since it was undoing my own change rather than new work.
 
-2. **With three designs, You May Also Like on a single page** shows the Combo
-   plus the only two other designs, so there is nothing to rotate yet. It
-   will rotate once there are four or more. Nothing to decide, just so the
-   first look is not a surprise.
+2. **You May Also Like**: understood, no surprise. Urvi plans four cards
+   rather than a rotation once there are more designs, to be revisited by
+   Monday. Building it as three for now, as the brief says, in a way that
+   takes a different count without a rewrite.
