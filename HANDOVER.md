@@ -1,6 +1,6 @@
 # Running Soul Wave
 
-Written 17 October 2026. This describes the site as it is, not as it was
+Written 17 October 2026, updated 24 October. This describes the site as it is, not as it was
 planned. Everything here has been checked against the live site.
 
 If you read one section, read **Refunds**. It is the only job where doing
@@ -47,6 +47,10 @@ Tell them that, because they will ask.
 - The design panels go back into stock on their own.
 - If the order had store credit attached and it is unused, delete that coupon
   in **Marketing → Coupons** so it cannot be spent on a refunded order.
+- If the order used **Buy 2 Get 1 Free**, its notes say which kit was the
+  free one. The discount is spread across all the kits in the order, so for
+  a partial return refund what the customer actually paid for the kits that
+  come back (the item lines show it), never the full shop price.
 
 ---
 
@@ -167,6 +171,29 @@ They never need to type the code: the button applies it for them.
 
 ---
 
+## 7b. Buy 2 Get 1 Free
+
+- **Automatic. No code.** For every 3 kits in the cart, the cheapest one is
+  free. A Combo counts as one kit, and quantity counts (one design × 3 is 3
+  kits). 3 to 5 kits: 1 free. 6 to 8: 2 free. And so on.
+- Only products in **Punch Needle Kits** count.
+- It does not stack with store credit. If both would apply, the offer wins
+  and the customer is told their credit is saved for next time.
+- **To switch it on or off, or set a last day:** Settings → General, section
+  *Buy 2 Get 1 Free*. Off hides the product page card, the banner line, the
+  cart message and the discount, everywhere at once. The cache clears itself
+  when you save. With a last day set, it stops at midnight India time after
+  that day.
+
+**How it works, in case Razorpay ever changes.** Magic Checkout throws away
+every discount except coupons, so the offer is a coupon the site applies by
+itself. The customer never types it, it does not appear in Marketing →
+Coupons, and nobody can use it up. In the payment popup it shows as
+"₹999 saved with buy2get1free". If Razorpay ever starts showing a full-price
+total in the popup, that is the first thing to check.
+
+---
+
 ## 8. Settings worth knowing
 
 **Settings → General**, near the bottom:
@@ -176,6 +203,7 @@ They never need to type the code: the button applies it for them.
 | Google review link | where E4 sends people |
 | Google Sheet web app | where every message is logged |
 | GA4, Meta Pixel, Clarity ids | empty means that script never loads |
+| Buy 2 Get 1 Free | the on/off switch and the optional last day |
 
 Tracking only runs after a visitor accepts cookies. Empty any id and that
 one stops entirely.
@@ -235,6 +263,7 @@ what it does and, where it matters, why. The ones you are most likely to need:
 | `product-page.php` | the whole kit page: accordions, circles, FAQs, schema |
 | `design-picker.php` | the Combo's two-design picker, You May Also Like |
 | `store-credit.php` | the coupon, start to finish |
+| `offer-b2g1.php` | Buy 2 Get 1 Free: the maths, the cards, the switch |
 | `followup-emails.php` | E4 and E8, and the latest-kits block |
 | `orders.php` | the Dispatched status and its email |
 | `checkins.php` | the Saturday list |
