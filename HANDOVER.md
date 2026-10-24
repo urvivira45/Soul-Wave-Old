@@ -187,10 +187,26 @@ They never need to type the code: the button applies it for them.
 
 **How it works, in case Razorpay ever changes.** Magic Checkout throws away
 every discount except coupons, so the offer is a coupon the site applies by
-itself. The customer never types it, it does not appear in Marketing →
-Coupons, and nobody can use it up. In the payment popup it shows as
-"₹999 saved with buy2get1free". If Razorpay ever starts showing a full-price
-total in the popup, that is the first thing to check.
+itself. The customer never types it and nobody can use it up. In the payment
+popup it shows as "₹999 saved with buy2get1free". If Razorpay ever starts
+showing a full-price total in the popup, that is the first thing to check.
+
+There is one coupon called **buy2get1free** in Marketing → Coupons. It is
+there only so the offer shows in the popup's coupon list with the line
+"Add any 3 kits. The lowest-priced one is on us." **Do not edit or delete
+it**; its amount says ₹0 on purpose, the real discount is worked out by the
+site. The switch publishes and unpublishes it for you.
+
+## 7c. The cart is the side drawer
+
+- Add to cart, the bag icon and the phone bar's bag all open the side cart.
+  Nobody is sent to the cart page any more (it still works if typed in).
+- **Buy now** adds the kit to whatever is already in the cart and opens
+  Magic Checkout for the whole cart. Razorpay's own Buy now emptied the cart
+  first; `inc/side-cart.php` explains why ours replaces it. If Razorpay is
+  ever updated and Buy now starts losing items again, check that file first.
+- The side cart suggests the other designs, each with a one-tap
+  "+ With needle" / "+ Without needle".
 
 ---
 
@@ -264,6 +280,7 @@ what it does and, where it matters, why. The ones you are most likely to need:
 | `design-picker.php` | the Combo's two-design picker, You May Also Like |
 | `store-credit.php` | the coupon, start to finish |
 | `offer-b2g1.php` | Buy 2 Get 1 Free: the maths, the cards, the switch |
+| `side-cart.php` | the side cart, its suggestions, and Buy now |
 | `followup-emails.php` | E4 and E8, and the latest-kits block |
 | `orders.php` | the Dispatched status and its email |
 | `checkins.php` | the Saturday list |
