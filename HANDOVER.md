@@ -206,7 +206,13 @@ site. The switch publishes and unpublishes it for you.
   first; `inc/side-cart.php` explains why ours replaces it. If Razorpay is
   ever updated and Buy now starts losing items again, check that file first.
 - The side cart suggests the other designs, each with a one-tap
-  "+ With needle" / "+ Without needle".
+  "+ With needle" / "+ Without needle". Each kit in it has − and + buttons.
+- Buy now leaves the side cart open behind the payment popup, so closing the
+  popup lands the customer on their cart.
+- While the offer runs the moving banner carries one message,
+  "Buy 2 Get 1 Free | Free Shipping Across India". Switch the offer off and
+  the banner goes back to its usual lines (edited in Appearance → Customize,
+  header HTML 1).
 
 ---
 
