@@ -274,6 +274,19 @@ never sees a cached page.
 
 ---
 
+## 10b. Two cache rules that look harmless and are not
+
+- **Keep LiteSpeed's public cache time at 10 hours (36000 seconds), never 24.**
+  Cached pages carry the security token Razorpay's checkout and the join
+  popup need. Those tokens stop working 12 to 24 hours after they are made.
+  At 24 hours a page could be served with a dead token and checkout would
+  fail with "Authentication failed". At 10 hours that cannot happen.
+- **Nothing that depends on the visitor may be decided on the server.** The
+  same cached page goes to everyone. That is why the consent banner, the
+  tracking and the Meta and Google events all run in the browser. ViewContent,
+  AddToCart and InitiateCheckout were silently missing from 16 to 24 October
+  because they were decided on the server.
+
 ## 11. Where the custom code lives
 
 All of it is in the child theme, `wp-content/themes/soulwave-child`, about
