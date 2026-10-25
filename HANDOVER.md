@@ -287,6 +287,18 @@ never sees a cached page.
   AddToCart and InitiateCheckout were silently missing from 16 to 24 October
   because they were decided on the server.
 
+## 10c. Things checked before ads (25 October)
+
+- Abandoned-cart reminders stop for every cart of a buyer once they pay
+  (`inc/side-cart.php`). The plugin alone stopped only one.
+- `/checkout/` is never shown: it opens the side cart and Magic Checkout.
+- Photos over 250 KB were re-saved at quality 80, same size. The originals
+  are backed up in `images-pre-compress-20261025.tar.gz` next to the site
+  folder. When adding new photos, keep them under about 400 KB.
+- Purchase fires once per order, with the amount actually paid, on the
+  thank-you page. It needs the visitor to have accepted cookies, like every
+  other tracking event.
+
 ## 11. Where the custom code lives
 
 All of it is in the child theme, `wp-content/themes/soulwave-child`, about
