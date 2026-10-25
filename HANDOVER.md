@@ -292,9 +292,11 @@ never sees a cached page.
 - Abandoned-cart reminders stop for every cart of a buyer once they pay
   (`inc/side-cart.php`). The plugin alone stopped only one.
 - `/checkout/` is never shown: it opens the side cart and Magic Checkout.
-- Photos over 250 KB were re-saved at quality 80, same size. The originals
-  are backed up in `images-pre-compress-20261025.tar.gz` next to the site
-  folder. When adding new photos, keep them under about 400 KB.
+- Photos are kept at full quality, by choice: zoomed-in detail matters more
+  than the extra load time. (A test re-save at lower quality was undone the
+  same day; that backup is `images-pre-compress-20261025.tar.gz`.)
+- On phones, while the cart has something in it, the bottom bar shows the
+  bag, the total and View cart.
 - Purchase fires once per order, with the amount actually paid, on the
   thank-you page. It needs the visitor to have accepted cookies, like every
   other tracking event.
