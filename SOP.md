@@ -176,7 +176,29 @@ order-related one is **Bcc'd to soulwave.support@gmail.com**.
 | **E8** Club welcome | they join the popup | `inc/followup-emails.php` |
 
 **The full text of all eight is in Appendix A**, and the three abandoned cart
-emails are in Appendix B. Subjects live in `inc/email-subjects.php`. **Anything typed into WooCommerce →
+emails are in Appendix B.
+
+### Where Buy 2 Get 1 Free is mentioned
+
+**Every mention outside the shop is generated, never typed.**
+`sw_b2g1_email_block()`, `sw_b2g1_wa_line()` and
+`sw_b2g1_credit_clash_line()` in `inc/offer-b2g1.php` all return nothing when
+the offer is off, so the copy disappears the day you switch it off or its end
+date passes.
+
+- **E8**, the club welcome, carries the offer block.
+- **E5** and **W9**, the coupon reminders, say the coupon cannot be used with
+  the offer while it is running. That is a clarification, not marketing:
+  without it they arrive, the coupon is refused, and they message us.
+- **E1, E2, E3 and E4 deliberately do not mention it.** They are
+  post-purchase, and E5 is the only marketing email the shop sends.
+- **The three abandoned cart emails** mention it, but they live in the plugin
+  and **cannot switch themselves off.** When the offer ends, those three lines
+  must be removed by hand. See `ABANDONED-CART-COPY-TO-PASTE.md`.
+
+The rule exists because of Super Combo: it was typed into the 24 hour
+abandoned cart email, the product was deleted on 16 October, and the email
+promised it to customers for three weeks. Subjects live in `inc/email-subjects.php`. **Anything typed into WooCommerce →
 Settings → Emails overrides them**, so that screen is the safe place to change
 a subject without touching code.
 
@@ -480,7 +502,7 @@ because anyone working over WP-CLI needs them, and none of them is guessable:
 | On the screen | Option name | |
 |---|---|---|
 | Google review link | `sw_review_url` | where E4 and W7 send people |
-| Google Sheet web app | `sw_sheet_url` | where every message is logged |
+| Google Sheet web app | `sw_sheet_url` | the message log, see section 17 |
 | GA4 id | `sw_ga4_id` | empty means that script never loads |
 | Meta Pixel id | `sw_pixel_id` | same |
 | Clarity id | `sw_clarity_id` | same |
@@ -498,19 +520,86 @@ The Combo's ₹150 is set in `inc/store-credit.php`, not in an option.
 **WooCommerce → Cart Abandonment** — the three emails.
 **WooCommerce → Settings → Emails** — subjects and admin recipients.
 
-### The Google Sheet
+---
 
-Every message the site sends, and every WhatsApp you mark as sent, is written
-to a Google Sheet through an Apps Script web app. Two tabs: **log** (every
-message, colour coded, red for failures) and **people** (one row per person,
-with a Source column saying `club popup` or `order`).
+## 17. The Google Sheet, and what it does and does not hold
 
-Rows are posted **after** the page is delivered so visitors never wait, and
-failures are recorded rather than vanishing.
+Set in **Settings → General → Google Sheet web app** (`sw_sheet_url`). The
+site posts rows to a Google Apps Script web app, which writes them into the
+sheet. Rows are posted **after** the page has been delivered, so a visitor
+never waits for Google, and a failure is recorded rather than lost.
+
+There are **two tabs**.
+
+### The "log" tab: every message
+
+One row per message, email and WhatsApp alike.
+
+| Column | What it holds |
+|---|---|
+| channel | `Email` or `WhatsApp` |
+| message | which one it was, for example E1, E4, W3 |
+| to | the address or number it went to |
+| subject | the subject line, for emails |
+| status | `sent`, `sent by hand` for WhatsApp, or **`FAILED`** |
+| note | the error, when something failed |
+
+**Failures are the point of this tab.** A WordPress email that fails normally
+fails silently. Here it lands as a red `FAILED` row with the reason, so you
+find out from the sheet rather than from a customer asking where their order
+confirmation went. The three abandoned cart emails are logged here too,
+because they go through the same WordPress mailer.
+
+WhatsApp rows appear when **you** press Mark sent. Nothing is logged if you
+send a message from your phone without marking it.
+
+### The "people" tab: one row per person
+
+| Column | What it holds |
+|---|---|
+| email | their email |
+| phone | their number |
+| name | their name, when we have one |
+| source | **`club popup`** or **`order`** |
+| ordered | `yes` or `no` |
+| orders | how many orders they have placed |
+| spent | total spent across those orders |
+
+**Yes, this is your customer list, and yes it includes people who only used
+the popup.** They arrive with `source = club popup` and `ordered = no`. When
+somebody buys, their existing row is updated rather than a second one added,
+so `orders` and `spent` stay current.
+
+Popup joiners usually have **no name**, because the popup asks only for a
+number and an email. That is deliberate.
+
+### Three things it does not hold
+
+Worth being precise about, because it is easy to assume this sheet is
+everything:
+
+1. **Abandoned carts are not in it.** A person only gets a row when they join
+   the club or when an order reaches Processing, which means paid. The 33
+   people who started checkout and left are in the **plugin's** table, under
+   WooCommerce → Cart Abandonment, and nowhere in this sheet.
+2. **It only knows what happened after it was switched on.** It is not a
+   backup of your customers, and it is not built from the database. Anyone who
+   existed before the sheet was connected is not in it.
+3. **It is a report, not a record.** The database is the record. If the sheet
+   and WooCommerce disagree, WooCommerce is right.
+
+For that reason the sheet is a convenience, not a backup. The backup is
+section 20.
+
+### If rows stop appearing
+
+Check the web app URL in Settings is still right, and that the Apps Script
+deployment is still "anyone can access". A redeployed script gets a **new
+URL**, and the old one quietly stops working.
 
 ---
 
-## 17. The code map
+## 18. The code map
 
 All custom code is in `wp-content/themes/soulwave-child`. Every file opens
 with a comment saying what it does and, where it matters, why.
@@ -551,7 +640,7 @@ with a comment saying what it does and, where it matters, why.
 
 ---
 
-## 18. Copy rules, which are absolute
+## 19. Copy rules, which are absolute
 
 These apply to every word on the site, in every email and every WhatsApp
 message.
@@ -570,7 +659,7 @@ message.
 
 ---
 
-## 19. Where everything is saved
+## 20. Where everything is saved
 
 Two GitHub repositories, each with one job. Nothing important should live only
 on a laptop.
@@ -690,7 +779,7 @@ reviews. It is a place to try code, not a backup. The backup is section 19.
 
 ---
 
-## 20. What is deliberately not built
+## 21. What is deliberately not built
 
 So nobody goes looking for it:
 
@@ -704,7 +793,7 @@ So nobody goes looking for it:
 
 ---
 
-## 21. Known gaps, as of today
+## 22. Known gaps, as of today
 
 Honest list of what is unfinished.
 
@@ -748,12 +837,19 @@ cd soulwave-child && rm -rf .git && find . -name '._*' -delete
 
 8. **The 24 hour abandoned cart email is out of date.** It offers "₹150 with
    a Combo or Super Combo", and Super Combo was deleted in the October
-   restructure. Fix the line in WooCommerce → Cart Abandonment, template
-   "Soul Wave 2". It has gone out with the 99 emails already sent.
+   restructure, so it has already gone out with the 99 emails sent. The
+   replacement wording is written out in
+   `ABANDONED-CART-COPY-TO-PASTE.md`: it needs pasting into WooCommerce →
+   Cart Abandonment by hand, because the plugin's emails are in the database
+   and cannot be deployed from GitHub. Super Combo survives nowhere a visitor
+   can see it: the home and FAQ pages still carry the words in Elementor's
+   unused fallback copy, which is not served, and the 301s in
+   `inc/redirects.php` keep their super-combo URLs on purpose so old links
+   still work.
 9. **MilesWeb's backups could not be verified and may not exist.** `/backups`
    on the server is empty, cron is unavailable because the site runs in a
    container, and no backup tool is installed. Nothing about the host's own
-   backups can be seen from inside. See section 19: this is the largest
+   backups can be seen from inside. See section 20: this is the largest
    single risk to the shop, and it is not a code problem.
 10. **The live PHP error log is 2.4MB and growing by 1,000 to 2,000 lines a
     day.** All 9,584 entries are the same Astra theme warning
