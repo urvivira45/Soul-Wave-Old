@@ -175,7 +175,8 @@ order-related one is **Bcc'd to soulwave.support@gmail.com**.
 | **E7** Sign-in code | they ask for one | `inc/otp-login.php` |
 | **E8** Club welcome | they join the popup | `inc/followup-emails.php` |
 
-Subjects live in `inc/email-subjects.php`. **Anything typed into WooCommerce →
+**The full text of all eight is in Appendix A**, and the three abandoned cart
+emails are in Appendix B. Subjects live in `inc/email-subjects.php`. **Anything typed into WooCommerce →
 Settings → Emails overrides them**, so that screen is the safe place to change
 a subject without touching code.
 
@@ -231,6 +232,8 @@ and coupon already filled in.
 | **W4** | Check-in preference, gift question | It is for me / It is a gift |
 | **W7** | Check-in 3 and review | Leave a Review / Tell Us Here |
 | **W9** | Coupon reminder | |
+
+**The full text of every message is in Appendix C.**
 
 ### The Saturday queue: WooCommerce → Check-ins
 
@@ -614,32 +617,76 @@ Neither repository contains:
 If the server were lost tomorrow, the repositories would rebuild the theme and
 nothing else. The pages themselves live in the database as Elementor JSON.
 
-So the code is version controlled, and the shop is not. The gap is closed by
-host backups:
+So the code is version controlled, and the shop is not.
 
-1. **Confirm MilesWeb's backups exist and know their retention.** This is the
-   one that matters and it has never been checked. Ask them: how often, how
-   many days kept, and can you restore a single database yourself.
-2. **Take your own copy periodically**, because a host backup you cannot
-   restore without a support ticket is not a backup you control:
+### What was found when MilesWeb's backups were checked, 5 November 2026
 
+Nothing could be confirmed, and that is the finding:
+
+- `/backups` on the server exists and is **empty**.
+- `crontab` is unavailable: "Command unavailable in website container". The
+  site runs in a container, so any host backup happens outside it, where we
+  cannot see it.
+- **No backup tool is installed**: no JetBackup, no cPanel, no R1Soft.
+- The only backups that existed were nine manual snapshots taken during
+  building, between 12 and 25 October. The newest was **11 days old**.
+
+So MilesWeb may well be backing the server up, but **it cannot be verified
+from inside and it has never been tested**. An untested backup is a hope, not
+a backup. **Ask MilesWeb support directly:** how often, how many days are
+kept, does it include the database, and can you restore it yourself from the
+panel without raising a ticket.
+
+### Taking your own backup
+
+This is the one you control. It reads from the server and writes to the
+laptop, so it needs no write access on the server:
+
+```bash
+cd "/Applications/Soul Wave Backups" && D=$(date +%Y-%m-%d-%H%M) && ssh soulwave1@45.199.139.29 'cd /var/www/a14d4a77-33a0-4077-a7c3-36d89e1b442c/public_html && wp db export - 2>/dev/null' | gzip > "soulwave-db-$D.sql.gz" && ssh soulwave1@45.199.139.29 'cd /var/www/a14d4a77-33a0-4077-a7c3-36d89e1b442c/public_html/wp-content && tar -czf - --exclude="._*" uploads 2>/dev/null' > "soulwave-uploads-$D.tar.gz" && tar -tzf "soulwave-uploads-$D.tar.gz" >/dev/null && echo "both OK"
 ```
-ssh soulwave1@45.199.139.29 'cd /var/www/a14d4a77-33a0-4077-a7c3-36d89e1b442c/public_html && wp db export ~/sw-db-$(date +%F).sql && tar -czf ~/sw-uploads-$(date +%F).tar.gz wp-content/uploads'
-```
 
-Then download them. A database dump is small; the uploads are the bulk.
+The first copy was taken on 5 November 2026 and verified: 73 tables in the
+database, and 300 files in the uploads archive against 300 real files on the
+server. It lives in `/Applications/Soul Wave Backups`. The database is about
+1.5MB gzipped and the uploads about 30MB, so a copy costs almost nothing.
 
-### LocalWP
+**Take one before anything risky**, and once a week while the shop is taking
+orders. Orders and customers only exist in the database.
 
-**No longer the source of anything.** Its database has not been written to
-since 13 October, so it stopped being a test environment well before it was
-retired. Deleting the LocalWP site frees about 460MB and loses nothing, **now
-that the theme has been copied out**.
+**Plugins are not included and do not need to be**: they are 310MB and can be
+downloaded again. Their *settings* are in the database, which is backed up.
 
-Be clear about the consequence: there is no test environment any more. Code
-changes go from the editor to the live site. `deploy.sh`'s dry run and backup
-are what stand in for one, and that is thinner than a staging site. If the
-shop starts taking real orders, a staging site is worth having.
+**Test a restore at least once.** LocalWP is the natural place: import the
+dump into the local site and see the orders appear. A backup nobody has ever
+restored is not yet known to work.
+
+### LocalWP stays
+
+LocalWP is **kept**, and it is where changes are made. The working copy of
+the theme is at
+`~/Local Sites/soulwave/app/public/wp-content/themes/soulwave-child`, and as
+of 5 November 2026 that folder is a git repository with a remote. It used to
+have 92 commits and no remote at all, so the entire history of the site's code
+existed on one laptop.
+
+Every change now lands in three places: LocalWP where you made it, GitHub when
+you push, and the live site when you deploy. That is the double backup.
+
+**On keeping the laptop light.** The whole git history is **4.6MB**. Keeping
+only the latest commit locally and leaving the rest on GitHub would save about
+4MB, and would cost the ability to look back or roll back without internet. It
+is not worth doing. The weight on the laptop is LocalWP itself, around 460MB,
+and almost none of that is the theme: it is WordPress, the plugins and a copy
+of the uploads. If space becomes a problem, that is where to look.
+
+**One rule, because it is the one way to lose work:** there must be only one
+working copy. Edit in LocalWP, nowhere else. Two folders with the same repo in
+them is how a day's work gets overwritten.
+
+**What LocalWP is not.** Its database has not been written to since 13 October
+and it is not a copy of the live shop: it holds no real orders, customers or
+reviews. It is a place to try code, not a backup. The backup is section 19.
 
 ---
 
@@ -699,5 +746,627 @@ tar -czf ~/theme-backup-$(date +%F).tar.gz soulwave-child
 cd soulwave-child && rm -rf .git && find . -name '._*' -delete
 ```
 
-8. **MilesWeb's backups have never been verified.** See section 19. This is
-   the largest single risk to the shop, and it is not a code problem.
+8. **The 24 hour abandoned cart email is out of date.** It offers "₹150 with
+   a Combo or Super Combo", and Super Combo was deleted in the October
+   restructure. Fix the line in WooCommerce → Cart Abandonment, template
+   "Soul Wave 2". It has gone out with the 99 emails already sent.
+9. **MilesWeb's backups could not be verified and may not exist.** `/backups`
+   on the server is empty, cron is unavailable because the site runs in a
+   container, and no backup tool is installed. Nothing about the host's own
+   backups can be seen from inside. See section 19: this is the largest
+   single risk to the shop, and it is not a code problem.
+10. **The live PHP error log is 2.4MB and growing by 1,000 to 2,000 lines a
+    day.** All 9,584 entries are the same Astra theme warning
+    (`class-astra-builder-ui-controller.php`, "Trying to access array offset
+    on value of type bool"). It is the theme's bug, not ours, and nothing is
+    broken by it, but it buries any real error. Worth raising with Astra or
+    turning off warning logging.
+
+---
+
+# Appendix A: every email, in full
+
+The actual words. Where a value is filled in at send time it is shown in
+braces, like {first name}. Edit locations are in section 7.
+
+---
+
+## E1, Order confirmation
+
+**Sent:** the moment payment succeeds (status Processing).
+**Subject:** Your Soul Wave order is confirmed 🌊
+**Heading:** Your order is confirmed
+**Attached:** PDF invoice
+
+> Your Soul Wave order is confirmed! We're so happy you've chosen to create
+> something with us.
+>
+> Here's what you've ordered:
+>
+> *[order table: items, chosen designs, needle choice, totals]*
+>
+> Every kit is carefully checked, and we make sure all the materials are in
+> place before packing. If your order includes a Punch Needle, we test it
+> before it leaves us, too.
+>
+> Your order will be dispatched within 24 to 48 hours on working days (Monday
+> to Friday). Your invoice is attached to this email.
+>
+> One small favour for when your kit arrives: please record a continuous
+> unboxing video while opening your package. If anything is missing or
+> damaged, this helps us resolve the issue quickly.
+>
+> Is this kit a gift? You can simply forward the tutorial and support details
+> to them once it arrives, and we'll take care of them too.
+>
+> Until then, get ready for a little time to yourself, some colourful yarn,
+> and the joy of making something with your own hands.
+>
+> Weave Your Peace 🌊
+> Team Soul Wave
+
+---
+
+## E2, Dispatched
+
+**Sent:** when you set the order to Dispatched. **Will not send without a
+tracking link.**
+**Subject:** A little something colourful is headed your way 💛
+**Heading:** On its way to you
+**Attached:** PDF invoice
+
+> Your Soul Wave kit has been dispatched! We can't wait for you to open it
+> and get started.
+>
+> *[courier, tracking number, Track My Order button]*
+>
+> Most orders arrive within 5 to 7 days after dispatch, depending on your
+> location.
+>
+> A small but important reminder: please record a continuous unboxing video as
+> you open your package. If anything is missing or damaged, this is the video
+> we'll need to help you.
+>
+> Your kit includes tutorial cards to help you begin. Scan the QR code on the
+> video tutorial card to watch anytime.
+>
+> Your creative moment is almost here!
+>
+> Weave Your Peace 🌊
+> Team Soul Wave
+
+---
+
+## E3, Delivered and coupon
+
+**Sent:** when you set the order to Completed, which means **delivered**.
+**Subject:** Your next little creative adventure starts here 🌊
+**Heading:** Your next little creative adventure starts here
+**Attached:** PDF invoice
+**Carries:** the store credit coupon, and the unboxing video button
+
+> Your Soul Wave kit should have reached you by now. We hope everything
+> arrived safely! If anything is missing or damaged, please send us your
+> unboxing video on WhatsApp within 3 days of delivery and we'll help you
+> sort it out.
+>
+> *[Send My Unboxing Video button, opens WhatsApp with the message started]*
+>
+> Ready to make your first stitches? Scan the QR code on your video tutorial
+> card. Follow along at your own pace and replay any step whenever you need
+> to.
+>
+> Keep the other cards in your package handy as you begin.
+>
+> If this kit is for someone special, just pass this email on to them.
+> Everything they need to get started is right here.
+>
+> You don't have to figure it all out alone. If you get stuck, message us on
+> WhatsApp. We're available Monday to Saturday, 11 AM to 7 PM, and if we miss
+> your message, we'll reply within 24 to 48 hours.
+>
+> **A little something for your next creative moment 💛**
+> As a thank-you, here's a coupon for your next order:
+>
+> As this is your first order with Soul Wave, here is {₹100 or ₹150} off your
+> next order. Code {CODE}, valid until {date}.
+>
+> *[Shop with my coupon button. The code is applied for them.]*
+>
+> For now, get comfortable, pick up your Punch Needle, and enjoy the process.
+> There's no rush to finish. The joy is in making.
+>
+> Weave Your Peace 🌊
+> Urvi
+> Founder, Soul Wave
+
+---
+
+## E4, Review request
+
+**Sent:** 48 hours after the order is marked Completed. Once per order.
+**Subject:** How's your first Punch Needle going? 🌼
+**Heading:** How's your first Punch Needle going? 🌼
+
+> Hi {first name},
+>
+> By now, we hope you've opened your kit, explored the materials, and maybe
+> tried your first few stitches.
+>
+> We'd love to know how it's been so far. Was the kit easy to start with? How
+> did you find the materials and the tutorial? Is there anything we could do
+> better?
+>
+> Your feedback helps us improve and helps other beginners know what to expect
+> before they try Punch Needle.
+>
+> *[Share a Google Review button]*
+>
+> *[Tell Us on WhatsApp link]*
+>
+> Or simply reply to this email.
+>
+> If anything hasn't gone as expected, please reach out to us first. We're
+> here to help.
+>
+> Thank you for choosing to create with us. It genuinely means a lot to our
+> little team.
+>
+> Weave Your Peace 🌊
+> Urvi
+> Founder, Soul Wave
+
+**If the Google review link in Settings is empty, this email never sends.**
+
+---
+
+## E5, Coupon reminder
+
+**Sent:** day 75 of the coupon's 90, so 15 days before it expires. Only if
+the coupon is still unused.
+**Subject:** Your Soul Wave coupon expires in 15 days 💛
+
+> Hi {first name},
+>
+> Remember the coupon from your last order? There's still time to use it!
+>
+> **Your benefit: {₹100 or ₹150} off**
+> {CODE}
+> valid until {date}
+>
+> *[Use My Coupon button, applies the code for them]*
+>
+> **Something new to create next**
+>
+> We've picked three designs we think you'll love:
+>
+> *[the three most recently published kits, as cards]*
+>
+> Whether it's a new design for you or something for someone you love, your
+> next project is waiting.
+>
+> Weave Your Peace 🌊
+> Team Soul Wave
+>
+> Questions? Message us on WhatsApp, a real person replies, Monday to
+> Saturday, 11 AM to 7 PM.
+
+This is **the only marketing email the shop sends.** It exists because
+unredeemed credit brings nobody back.
+
+---
+
+## E6, Refund processed
+
+**Sent:** when you refund in WooCommerce.
+**Subject:** Your Soul Wave refund has been processed
+**Heading:** Your refund has been processed
+
+> *[refund amount and order details]*
+>
+> How long it takes to show in your account depends on your payment method
+> and bank.
+>
+> If you have any questions, reply to this email or message us on WhatsApp.
+>
+> Thank you for giving Soul Wave a try. We hope to create something with you
+> another time.
+>
+> Weave Your Peace 🌊
+> Team Soul Wave
+
+Remember this email does **not** move the money. See section 12.
+
+---
+
+## E7, Sign-in code
+
+**Sent:** whenever somebody asks for a code at /my-account/.
+**Subject:** Your Soul Wave sign-in code
+
+> Your sign-in code is:
+>
+> **{123456}**
+>
+> This code is valid for 10 minutes. If you didn't request it, you can safely
+> ignore this email.
+>
+> Team Soul Wave
+>
+> Having trouble? Message us on WhatsApp.
+
+The code itself is never stored, only a hash of it. Three codes per address
+per hour.
+
+---
+
+## E8, Club welcome
+
+**Sent:** once, when somebody joins through the popup. **Not** sent to people
+who get an account by ordering.
+**Subject:** Welcome to the Soul Wave Club 🌊
+**Heading:** Welcome to the Soul Wave Club
+
+There are **two versions**, chosen by whether their cart has anything in it.
+
+> Hi there,
+>
+> Welcome to the Soul Wave Club! We're so happy you're here.
+>
+> Here's what you can look forward to:
+>
+> - **First access to new designs.** You'll hear about new creations before
+>   everyone else.
+> - **Special offers.** Occasional offers and little surprises from us.
+> - **Creative moments together.** Updates, inspiration, and chances to make
+>   something with your hands.
+>
+> Every Soul Wave kit comes with the materials you need, a step-by-step video
+> tutorial, and WhatsApp support whenever you need a little guidance.
+
+**If their cart has something in it**, it continues:
+
+> **Still thinking about it?**
+>
+> That's completely okay. Your first Punch Needle project should feel
+> exciting, not intimidating. Here's what caught your eye:
+>
+> *[their cart]*
+>
+> *[Return to My Cart button]*
+
+**If their cart is empty**, it continues instead:
+
+> **Find a design that feels like you**
+>
+> *[the three most recently published kits]*
+>
+> *[Explore All Designs button]*
+
+Both versions end:
+
+> Have a question before you begin? **Ask Us on WhatsApp**
+>
+> We can't wait to see what you create.
+>
+> Weave Your Peace 🌊
+> Urvi
+> Founder, Soul Wave
+
+The greeting is "Hi there," because the popup asks only for a number and an
+email, so there is no name. Of 31 carts captured in testing, two had one.
+
+---
+
+# Appendix B: the three abandoned cart emails
+
+**Edited at WooCommerce → Cart Abandonment → Templates**, not in the theme. A
+cart counts as abandoned 15 minutes after the last activity.
+
+`{{...}}` are the plugin's own placeholders.
+
+---
+
+## Abandoned 1, after 1 hour
+
+**Subject:** Your evening could look a little different
+**Skipped** for somebody who has just joined the club, because E8 has only
+just landed.
+
+> Hi {{customer.firstname}},
+>
+> Imagine this: a quiet corner, your favourite drink, and a hoop in your
+> hands. Soft, colourful yarn slowly filling in your design, one stitch at a
+> time, until you are holding something you actually made.
+>
+> That is what is waiting in your cart.
+>
+> No supplies to hunt for, no skills needed. Your design is printed and
+> ready, every kit is checked before it ships, and shipping is free across
+> India.
+>
+> *[Finish My Order]*
+>
+> {{cart.product.table}}
+>
+> Already have a Punch Needle? You can choose your kit without one, too.
+>
+> Have a question before you begin? Just reply to this email.
+>
+> Warmly,
+> Team Soul Wave
+>
+> Soul Wave, Mumbai. Weave Your Peace.
+> Questions? Message us on WhatsApp, a real person replies.
+>
+> {{cart.unsubscribe}}
+
+---
+
+## Abandoned 2, after 24 hours
+
+**Subject:** You won't be doing this alone
+
+> Hi {{customer.firstname}},
+>
+> The thing most people say before they start is some version of "I am not
+> crafty enough."
+>
+> Here is why that does not matter:
+>
+> - **You do not need to draw.** Your design is already printed on the
+>   fabric. You just follow the lines.
+> - **You do not need to choose anything.** We spent over three months
+>   testing fabric, yarn and needles together, so everything in your kit is
+>   made to work as a set.
+> - **You learn by watching.** Step-by-step video tutorials show you exactly
+>   what to do, and you can pause and replay them as often as you like.
+>
+> And whenever you feel stuck, message us on WhatsApp. A real person from our
+> team will reply within 24 to 48 hours, Monday to Saturday. Send us a photo
+> of your piece and we will help you sort it out.
+>
+> Learning something new should feel exciting, not intimidating.
+>
+> *[Finish My Order]*
+>
+> A little bonus: order today and we send you a welcome coupon afterwards,
+> ₹100 off your next kit. ₹150 with a Combo or Super Combo. Perfect for your
+> second design, or a gift for someone you love.
+>
+> Warmly,
+> Team Soul Wave
+
+**This email is out of date.** It still offers "a Combo or Super Combo", and
+Super Combo was deleted in the October restructure. The line should read
+"₹150 with a Combo". Fix it in the plugin, not the theme.
+
+---
+
+## Abandoned 3, after 72 hours
+
+**Subject:** Is this for me? (Yes, it is)
+
+> Hi {{customer.firstname}},
+>
+> Two questions we hear a lot: "Am I too old for this?" and "Isn't this more
+> of a girl thing?"
+>
+> The answer to both: no.
+>
+> 10 or 80, man or woman, if you have a little time, Punch Needle is for you.
+> People of all ages are picking it up for the very first time.
+>
+> Here is what makes it easy for anyone to start:
+>
+> - **A pen-sized tool.** You already know how to hold it.
+> - **Thicker yarn.** You can clearly see your stitches as your design takes
+>   shape.
+> - **A simple, repetitive motion.** Push the needle into the fabric, lift,
+>   and repeat. It gets easier with every stitch.
+>
+> You do not have to wait until you feel creative, confident, or ready.
+> Sometimes, you just have to begin.
+>
+> *[Finish My Order]*
+>
+> {{cart.product.table}}
+>
+> Want a different design, or thinking of gifting one? **See all our
+> designs**
+>
+> I would love for you to experience your first Soul Wave moment.
+>
+> Warmly,
+> Urvi
+> Founder, Soul Wave
+
+---
+
+# Appendix C: every WhatsApp message, in full
+
+All sent by hand. W1, W2, W3, W4, W7 and W9 have a one-tap button on the
+order screen, already filled in with that customer's details. W5 to W8 are
+the four weekly check-ins, sent from **WooCommerce → Check-ins** on Saturdays
+at 16:00.
+
+"Quick replies" are what to set up in the WhatsApp Business app. They are
+never put in the message.
+
+---
+
+## W1, Order confirmed
+
+Goes out with E1.
+
+> Hi {name}! 🌼 Thank you for your Soul Wave order!
+>
+> Order {number} is confirmed and will be dispatched within 24 to 48 hours on
+> working days (Monday to Friday).
+>
+> We check every kit before packing and test the Punch Needle if your order
+> includes one.
+>
+> A little reminder: please record a continuous unboxing video when your kit
+> arrives. 💛
+>
+> Weave Your Peace 🌊
+> Team Soul Wave
+>
+> View your order: {link}
+
+---
+
+## W2, Dispatched
+
+Goes out with E2. **The button is blocked until the tracking link is on the
+order**, and says so.
+
+> Hi {name}! 💛 Your Soul Wave kit is on its way!
+>
+> Most orders arrive within 5 to 7 days. Please record a continuous unboxing
+> video while opening your package. 📦
+>
+> The tutorial card inside your kit will help you get started! 🌼
+>
+> Weave Your Peace 🌊
+> Team Soul Wave
+>
+> Track my order: {tracking link}
+
+---
+
+## W3, Delivered and coupon
+
+Goes out with E3, on delivery.
+**Quick replies:** Arrived safely 👍 / Something is wrong
+
+> Hi {name}! 🌼 Has your Soul Wave kit arrived safely?
+>
+> If anything is missing or damaged, just send us your unboxing video right
+> here within 3 days of delivery and we will sort it out.
+>
+> Scan the QR code on your tutorial card to begin. Stuck? We are here Monday
+> to Saturday, 11 AM to 7 PM, and if we miss your message we will reply
+> within 24 to 48 hours.
+>
+> If this kit is a gift, feel free to share this number with them for help.
+> 💛
+>
+> 🎁 Your next-order coupon: ₹{amount} off
+> Code: {CODE}, valid for 90 days.
+>
+> Happy creating! 🌊
+> Team Soul Wave
+
+The coupon paragraph only appears if a coupon exists on that order.
+
+---
+
+## W4, Check-in preference and the gift question
+
+Sent **the day after W3**, deliberately a separate message: different
+question, different day.
+**Quick replies:** It is for me / It is a gift
+
+> Hi {name}! 🌊 Over the next few weeks, we would love to check in and see how
+> your Punch Needle journey is going.
+>
+> Is this kit for you, or did you gift it to someone?
+>
+> If it is a gift, you can share their WhatsApp number (with their okay 💛)
+> and we will send the check-ins and support to them instead.
+>
+> Team Soul Wave
+
+If they say it is a gift, fill in the **This kit is a gift** box on the
+order. See section 8.
+
+---
+
+## W5, Check-in week 1
+
+> Hi {name}! 🌼 Have you had a chance to start your Soul Wave kit?
+>
+> How are you feeling about it so far? Excited, curious, a little unsure? All
+> of it is welcome. 💛
+>
+> If anything is tricky, send us a photo here and we will help you through
+> it.
+>
+> Weave Your Peace 🌊
+
+---
+
+## W6, Check-in week 2
+
+> Hi {name}! 💛 How is your piece coming along?
+>
+> We would love to see it! Send us a picture of what you have made so far,
+> wherever you are. Half-done counts too. 🌼
+>
+> Remember, it does not have to be perfect. One stitch at a time.
+>
+> Weave Your Peace 🌊
+
+---
+
+## W7, Check-in week 3, and the review ask
+
+Also has a button on the order screen.
+**Quick replies:** Leave a Review / Tell Us Here
+
+> Hi {name}! 🌼 You have spent a little time creating with Soul Wave now. How
+> has it felt for you?
+>
+> Are you enjoying the process? Anything you would love us to do better?
+>
+> If you are happy to, we would love a review on Google. It helps other
+> beginners take their first stitch. 💛
+>
+> Leave a review: {Google review link}
+>
+> Weave Your Peace 🌊
+
+The review line only appears if the Google review link is set in Settings.
+**When the kit was a gift, this greets the recipient**, because they are the
+person who made the thing being reviewed.
+
+---
+
+## W8, Check-in week 4
+
+> Hi {name}! 💛 It has been a few weeks since your kit arrived.
+>
+> How is your creation going? Finished, almost there, or taking its time? We
+> would love to see a picture either way! 📸
+>
+> Thank you for creating with us. We are always here if you need us. 🌊
+>
+> Weave Your Peace
+> Team Soul Wave
+
+---
+
+## W9, Coupon reminder
+
+Goes out with E5, on day 75.
+
+> Hi {name}! 💛 Your ₹{amount} Soul Wave coupon is still waiting for you!
+>
+> Use code {CODE} before it expires on {date} and pick your next design. 🌼
+>
+> We would love to create with you again! 🌊
+>
+> Shop now: {link that applies the coupon}
+
+Only available when that order has a coupon.
+
+---
+
+## When a number is missing or wrong
+
+The panel says **"No phone number on this order, so nothing can be sent."**
+and shows nothing else. A gift recipient's number that is not an Indian
+mobile is refused outright, with the reason in red on the order, because a
+typo here messages a stranger.
