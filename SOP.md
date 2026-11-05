@@ -567,7 +567,83 @@ message.
 
 ---
 
-## 19. What is deliberately not built
+## 19. Where everything is saved
+
+Two GitHub repositories, each with one job. Nothing important should live only
+on a laptop.
+
+| Repository | Holds |
+|---|---|
+| `urvivira45/Soul-Wave` | this SOP and every other document, the landing page |
+| `urvivira45/soulwave-theme` | the theme: all the code that runs the shop |
+
+The theme used to have **no remote at all**, and its 93 commits sat inside
+`~/Local Sites/soulwave/app/public/wp-content/themes/`, a folder due to be
+deleted. It now lives at `/Applications/Soul Wave Theme`.
+
+### Deploying a code change
+
+```
+cd "/Applications/Soul Wave Theme"
+./tools/pull-from-live.sh     # has live drifted ahead of you?
+# edit, then:
+git add -A && git commit -m "what changed and why"
+git push
+./tools/deploy.sh             # dry run, shows what would change
+./tools/deploy.sh --go        # actually send it
+```
+
+Then **LiteSpeed Cache → Toolbox → Purge All**.
+
+`deploy.sh --go` refuses to run with uncommitted changes, so GitHub always
+records exactly what is on the live site. It backs the live theme up first.
+
+### What GitHub does not protect, which is most of the shop
+
+This is the important part, because it is easy to believe the site is safe
+once the code is on GitHub. It is not.
+
+Neither repository contains:
+
+- the **database**: every order, customer, review, store credit coupon,
+  abandoned cart row, check-in record, **every Elementor page layout**, and
+  every setting in section 16
+- the **uploads** folder: all product photography
+- **plugin settings**, including the three abandoned cart emails
+
+If the server were lost tomorrow, the repositories would rebuild the theme and
+nothing else. The pages themselves live in the database as Elementor JSON.
+
+So the code is version controlled, and the shop is not. The gap is closed by
+host backups:
+
+1. **Confirm MilesWeb's backups exist and know their retention.** This is the
+   one that matters and it has never been checked. Ask them: how often, how
+   many days kept, and can you restore a single database yourself.
+2. **Take your own copy periodically**, because a host backup you cannot
+   restore without a support ticket is not a backup you control:
+
+```
+ssh soulwave1@45.199.139.29 'cd /var/www/a14d4a77-33a0-4077-a7c3-36d89e1b442c/public_html && wp db export ~/sw-db-$(date +%F).sql && tar -czf ~/sw-uploads-$(date +%F).tar.gz wp-content/uploads'
+```
+
+Then download them. A database dump is small; the uploads are the bulk.
+
+### LocalWP
+
+**No longer the source of anything.** Its database has not been written to
+since 13 October, so it stopped being a test environment well before it was
+retired. Deleting the LocalWP site frees about 460MB and loses nothing, **now
+that the theme has been copied out**.
+
+Be clear about the consequence: there is no test environment any more. Code
+changes go from the editor to the live site. `deploy.sh`'s dry run and backup
+are what stand in for one, and that is thinner than a staging site. If the
+shop starts taking real orders, a staging site is worth having.
+
+---
+
+## 20. What is deliberately not built
 
 So nobody goes looking for it:
 
@@ -581,7 +657,7 @@ So nobody goes looking for it:
 
 ---
 
-## 20. Known gaps, as of today
+## 21. Known gaps, as of today
 
 Honest list of what is unfinished.
 
@@ -602,5 +678,26 @@ Honest list of what is unfinished.
    are still only in Urvi's head.
 5. **Razorpay keys have not been rotated** since eight characters of the
    secret appeared in a chat transcript on 13 October.
-6. `._` files from macOS have been synced to the server alongside some theme
-   files. Harmless, untidy.
+6. **The theme's `.git` folder is on the live server**, 5.8MB of it, at
+   `wp-content/themes/soulwave-child/.git`. That is the entire source history
+   in a web-served directory. Requesting it from outside currently returns
+   403, but **there is no rule in `.htaccess` producing that**: it is
+   LiteSpeed's default handling of dotfiles, so it is not a guarantee. It has
+   no function on a web server. Delete it.
+7. **401 macOS `._` files** on the server, and **four stale October files in
+   the theme root** (`sw.css`, `account-page.php`, `design-picker.php`,
+   `otp-login.php`). None is loaded: the theme enqueues `assets/sw.css` and
+   requires `inc/*.php`. They are leftovers from early deploys that had no
+   `--delete`. The next `./tools/deploy.sh --go` removes the four stray files
+   on its own. The `.git` folder and the `._` files are excluded from rsync,
+   so they must be removed by hand, once:
+
+```
+ssh soulwave1@45.199.139.29
+cd /var/www/a14d4a77-33a0-4077-a7c3-36d89e1b442c/public_html/wp-content/themes
+tar -czf ~/theme-backup-$(date +%F).tar.gz soulwave-child
+cd soulwave-child && rm -rf .git && find . -name '._*' -delete
+```
+
+8. **MilesWeb's backups have never been verified.** See section 19. This is
+   the largest single risk to the shop, and it is not a code problem.
