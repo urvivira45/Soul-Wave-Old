@@ -192,11 +192,12 @@ the offer is off, so the copy disappears the day you switch it off or its end
 date passes.
 
 - **E8**, the club welcome, carries the offer block.
-- **E5** and **W9**, the coupon reminders, say the coupon cannot be used with
-  the offer while it is running. That is a clarification, not marketing:
-  without it they arrive, the coupon is refused, and they message us.
-- **E1, E2, E3 and E4 deliberately do not mention it.** They are
-  post-purchase, and E5 is the only marketing email the shop sends.
+- **Nothing else does.** E1 to E7 and W1 to W9 do not mention the offer, and
+  do not mention that store credit cannot be combined with it either. Only
+  one offer ever applies: the customer takes whichever is better for that
+  order. **The cart says so at the moment somebody actually tries**, which is
+  where it belongs. Repeating the rule in every message makes it read like a
+  catch.
 - **The three abandoned cart emails** mention it, but they live in the plugin
   and **cannot switch themselves off.** When the offer ends, those three lines
   must be removed by hand. See `ABANDONED-CART-COPY-TO-PASTE.md`.
@@ -1165,7 +1166,13 @@ There are **two versions**, chosen by whether their cart has anything in it.
 >
 > *[Explore All Designs button]*
 
-Both versions end:
+Both versions then carry the offer, **only while it is running**:
+
+> **Buy 2 kits, get 1 free**
+> Add any 3 kits to your bag and the lowest priced one comes off the total.
+> No code needed, it is applied for you at checkout.
+
+and end:
 
 > Have a question before you begin? **Ask Us on WhatsApp**
 >

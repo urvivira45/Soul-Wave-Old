@@ -360,7 +360,13 @@ There are **two versions**, chosen by whether their cart has anything in it.
 >
 > *[Explore All Designs button]*
 
-Both versions end:
+Both versions then carry the offer, **only while it is running**:
+
+> **Buy 2 kits, get 1 free**
+> Add any 3 kits to your bag and the lowest priced one comes off the total.
+> No code needed, it is applied for you at checkout.
+
+and end:
 
 > Have a question before you begin? **Ask Us on WhatsApp**
 >
