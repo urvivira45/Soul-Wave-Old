@@ -93,11 +93,22 @@ Switch and end date: **Settings → General → Buy 2 Get 1 Free**.
 
 Stock is **not** counted in kits. It is counted in **printed design panels**.
 
-**Where to change it: Settings → General**, scroll to the field labelled
-**"Soul Wave: panels left per design"**. It is one number box per design.
-**It is not in WooCommerce anywhere.** There is no Products → Inventory number
-to edit and no stock field on the kits themselves, because a kit's
-availability is worked out from the panels it needs.
+**Where to change it: WooCommerce → Design stock.** The menu carries a count
+of designs that have run out. Each design shows panels left, a status of In
+stock, Low (5 or fewer) or Out of stock, and which kits need it. Saving tells
+you what changed, from and to.
+
+Designs are **grouped by the product category of the kits that use them**.
+Today that is one group, Punch Needle Kits. A second product line gets its own
+group with nobody editing any code, because the grouping is read from the
+catalogue. A design no kit uses yet appears under "Not used by any kit", so a
+design added today is never invisible.
+
+**WooCommerce's own stock fields are not used.** There is no Products →
+Inventory number to set and no stock field on the kits, because a kit's
+availability is worked out from the panels it needs rather than stored on the
+kit. Until 6 November 2026 this was a field on Settings → General, which was
+impossible to find.
 
 - A single kit uses **one** panel of its design.
 - A Combo uses **one panel of each** of the two chosen designs.
@@ -106,6 +117,13 @@ Today: Butterfly Bloom 10, You Got This 14, Mountain Escape 40.
 
 A kit becomes unavailable on its own when any design it needs hits zero, and
 the Combo stops offering that design in the picker.
+
+**What the number means.** Panels are taken the moment an order is **paid**,
+not when it is dispatched, and given back if it is cancelled or refunded. So
+the figure on the screen is what is **free to sell**, not what is physically
+in the room: panels for orders you have not yet packed have already been
+deducted. To know what you physically hold, add the panels in orders that are
+paid but not yet dispatched.
 
 **Separately** there is a launch counter, "We launched with 100 Punch Needle
 Kits, and only **37** left". That is a single marketing number in Settings,
@@ -533,8 +551,7 @@ Two more are not on any screen and fall back to code defaults, which is why
 90). The amount is flat for every first order, so there is no per-product
 figure to look up any more.
 
-**Settings → General**, field "Soul Wave: panels left per design" — the panel
-counts (`sw_design_stock`). **Not in WooCommerce.**
+**WooCommerce → Design stock** — the panel counts (`sw_design_stock`).
 **WooCommerce → Check-ins** — the Saturday queue.
 **WooCommerce → Cart Abandonment** — the three emails.
 **WooCommerce → Settings → Emails** — subjects and admin recipients.
