@@ -91,8 +91,13 @@ Switch and end date: **Settings → General → Buy 2 Get 1 Free**.
 
 ## 4. Stock, which is counted in panels
 
-Stock is **not** counted in kits. It is counted in **printed design panels**,
-in **WooCommerce → Design stock**.
+Stock is **not** counted in kits. It is counted in **printed design panels**.
+
+**Where to change it: Settings → General**, scroll to the field labelled
+**"Soul Wave: panels left per design"**. It is one number box per design.
+**It is not in WooCommerce anywhere.** There is no Products → Inventory number
+to edit and no stock field on the kits themselves, because a kit's
+availability is worked out from the panels it needs.
 
 - A single kit uses **one** panel of its design.
 - A Combo uses **one panel of each** of the two chosen designs.
@@ -515,7 +520,8 @@ Two more are not on any screen and fall back to code defaults, which is why
 (`sw_credit_amount`, default ₹100) and validity (`sw_credit_days`, default 90).
 The Combo's ₹150 is set in `inc/store-credit.php`, not in an option.
 
-**WooCommerce → Design stock** — panel counts per design (`sw_design_stock`).
+**Settings → General**, field "Soul Wave: panels left per design" — the panel
+counts (`sw_design_stock`). **Not in WooCommerce.**
 **WooCommerce → Check-ins** — the Saturday queue.
 **WooCommerce → Cart Abandonment** — the three emails.
 **WooCommerce → Settings → Emails** — subjects and admin recipients.
@@ -708,23 +714,28 @@ nothing else. The pages themselves live in the database as Elementor JSON.
 
 So the code is version controlled, and the shop is not.
 
-### What was found when MilesWeb's backups were checked, 5 November 2026
+### MilesWeb's backups, confirmed 6 November 2026
 
-Nothing could be confirmed, and that is the finding:
+**They exist.** Confirmed in mPanel → Backups and with MilesWeb support:
 
-- `/backups` on the server exists and is **empty**.
-- `crontab` is unavailable: "Command unavailable in website container". The
-  site runs in a container, so any host backup happens outside it, where we
-  cannot see it.
-- **No backup tool is installed**: no JetBackup, no cPanel, no R1Soft.
-- The only backups that existed were nine manual snapshots taken during
-  building, between 12 and 25 October. The newest was **11 days old**.
+| | |
+|---|---|
+| Frequency | **daily**, automatic, around 18:35 |
+| Retention | **7 days only**, then overwritten |
+| Contents | files (788MB) **and the database**, 0 mailboxes |
+| Restore | yourself, from **mPanel → Backups**, whole account or specific files |
+| Plan | Premium, paid until 12 October 2027 |
 
-So MilesWeb may well be backing the server up, but **it cannot be verified
-from inside and it has never been tested**. An untested backup is a hope, not
-a backup. **Ask MilesWeb support directly:** how often, how many days are
-kept, does it include the database, and can you restore it yourself from the
-panel without raising a ticket.
+Nothing of this is visible from inside the server, which is why the earlier
+check found nothing: `/backups` there is empty, cron is unavailable because
+the site runs in a container, and no backup tool is installed. The backups are
+taken from outside the container. **Do not conclude from the server that there
+are no backups.**
+
+**The limit that matters is 7 days.** A problem noticed on day 8, a bad edit,
+a deleted page, a corrupted import, is gone as far as MilesWeb is concerned.
+Retention, not existence, is the real exposure for a shop, and it is why the
+weekly copy below still matters.
 
 ### Taking your own backup
 
@@ -846,11 +857,13 @@ cd soulwave-child && rm -rf .git && find . -name '._*' -delete
    unused fallback copy, which is not served, and the 301s in
    `inc/redirects.php` keep their super-combo URLs on purpose so old links
    still work.
-9. **MilesWeb's backups could not be verified and may not exist.** `/backups`
-   on the server is empty, cron is unavailable because the site runs in a
-   container, and no backup tool is installed. Nothing about the host's own
-   backups can be seen from inside. See section 20: this is the largest
-   single risk to the shop, and it is not a code problem.
+9. **MilesWeb's backups exist and are daily, but are kept for 7 days only.**
+   Confirmed 6 November 2026. See section 20. Anything noticed later than a
+   week is unrecoverable from the host, so the weekly copy to the laptop is
+   still needed. Three questions remain open with MilesWeb: whether the
+   backups are stored off the same server, whether the database can be
+   restored on its own without restoring the whole account, and what happens
+   to them if the account ever lapses.
 10. **The live PHP error log is 2.4MB and growing by 1,000 to 2,000 lines a
     day.** All 9,584 entries are the same Astra theme warning
     (`class-astra-builder-ui-controller.php`, "Trying to access array offset
