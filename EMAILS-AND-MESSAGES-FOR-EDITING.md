@@ -150,7 +150,7 @@ tracking link.**
 > **A little something for your next creative moment 💛**
 > As a thank-you, here's a coupon for your next order:
 >
-> As this is your first order with Soul Wave, here is {₹100 or ₹150} off your
+> As this is your first order with Soul Wave, here is ₹150 off your
 > next order. Code {CODE}, valid until {date}.
 >
 > *[Shop with my coupon button. The code is applied for them.]*
@@ -226,7 +226,7 @@ the coupon is still unused.
 >
 > Remember the coupon from your last order? There's still time to use it!
 >
-> **Your benefit: {₹100 or ₹150} off**
+> **Your benefit: ₹150 off**
 > {CODE}
 > valid until {date}
 >
@@ -468,9 +468,11 @@ just landed.
 > Warmly,
 > Team Soul Wave
 
-**This email is out of date.** It still offers "a Combo or Super Combo", and
-Super Combo was deleted in the October restructure. The line should read
-"₹150 with a Combo". Fix it in the plugin, not the theme.
+**This email is out of date on two counts.** It still offers "a Combo or
+Super Combo", and Super Combo was deleted in the October restructure. It also
+still splits the coupon into ₹100 and ₹150, and the coupon became a flat ₹150
+for everybody on 6 November. The replacement paragraph is written out in
+`ABANDONED-CART-COPY-TO-PASTE.md`. Fix it in the plugin, not the theme.
 
 ---
 
@@ -778,6 +780,5 @@ The panel says **"No phone number on this order, so nothing can be sent."**
 and shows nothing else. A gift recipient's number that is not an Indian
 mobile is refused outright, with the reason in red on the order, because a
 typo here messages a stranger.
-
 
 ---

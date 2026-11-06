@@ -30,13 +30,17 @@ has already gone out.
 > Buy 2 kits, get 1 free: add any 3 kits and the lowest priced one comes off
 > your total, automatically. No code needed.
 >
-> And after your order we send you a welcome coupon, ₹100 off your next kit,
-> or ₹150 with a Combo. Perfect for your second design, or a gift for someone
-> you love.
+> And after your order we send you a welcome coupon, ₹150 off your next kit.
+> Perfect for your second design, or a gift for someone you love.
 
-Two things changed. Super Combo is gone, and the offer is mentioned. The
-coupon stays, because it is earned *after* the order, so it does not clash
-with the offer at checkout.
+Three things changed. Super Combo is gone, the offer is mentioned, and the
+coupon is now a flat ₹150 for everybody rather than "₹100, or ₹150 with a
+Combo". The coupon stays in this email because it is earned *after* the
+order, so it does not clash with the offer at checkout.
+
+**This is the only place the amount is typed.** Everywhere else the emails
+print the real figure, so if the amount ever changes again, this paragraph is
+the one to come back to.
 
 ---
 

@@ -330,11 +330,22 @@ password. Removing passwords applied only to customers.
 | | |
 |---|---|
 | Earned on | the **first order only**, per email address |
-| Amount | **₹100** for a single kit, **₹150** for a Combo |
+| Amount | **₹150**, flat, whatever they bought |
 | Created when | the order is set to **Completed**, never before |
 | Valid | **90 days**, single use, locked to that email |
 | Stacking | impossible, it is marked individual use |
 | With Buy 2 Get 1 Free | cannot be combined |
+
+It became a flat amount on 6 November 2026. It used to be ₹100, or ₹150 if
+the order held a Combo, and that inverted once Buy 2 Get 1 Free arrived:
+three singles cost ₹1,998 and earned ₹100, while one Combo cost ₹1,349 and
+earned ₹150, so spending more earned less. A flat amount cannot do that, and
+it gives one figure to state everywhere.
+
+Change it in `inc/store-credit.php` (`sw_credit_amount`, default 150) or by
+setting the `sw_credit_amount` option. **If you change it, the abandoned cart
+email must be edited by hand**, because it is the one place the figure is
+typed rather than worked out.
 
 The customer never types the code: the button in the email applies it. They
 can also find it in **Orders** on their account, and Magic Checkout offers it
@@ -517,8 +528,9 @@ because anyone working over WP-CLI needs them, and none of them is guessable:
 
 Two more are not on any screen and fall back to code defaults, which is why
 `wp option get` reports them as missing: store credit amount
-(`sw_credit_amount`, default ₹100) and validity (`sw_credit_days`, default 90).
-The Combo's ₹150 is set in `inc/store-credit.php`, not in an option.
+(`sw_credit_amount`, default **₹150**) and validity (`sw_credit_days`, default
+90). The amount is flat for every first order, so there is no per-product
+figure to look up any more.
 
 **Settings → General**, field "Soul Wave: panels left per design" — the panel
 counts (`sw_design_stock`). **Not in WooCommerce.**
@@ -846,9 +858,10 @@ tar -czf ~/theme-backup-$(date +%F).tar.gz soulwave-child
 cd soulwave-child && rm -rf .git && find . -name '._*' -delete
 ```
 
-8. **The 24 hour abandoned cart email is out of date.** It offers "₹150 with
-   a Combo or Super Combo", and Super Combo was deleted in the October
-   restructure, so it has already gone out with the 99 emails sent. The
+8. **The 24 hour abandoned cart email is out of date on two counts.** It
+   offers "₹150 with a Combo or Super Combo": Super Combo was deleted in the
+   October restructure, so that has already gone out with the 99 emails sent,
+   and the coupon became a flat ₹150 on 6 November. The
    replacement wording is written out in
    `ABANDONED-CART-COPY-TO-PASTE.md`: it needs pasting into WooCommerce →
    Cart Abandonment by hand, because the plugin's emails are in the database
@@ -977,7 +990,7 @@ tracking link.**
 > **A little something for your next creative moment 💛**
 > As a thank-you, here's a coupon for your next order:
 >
-> As this is your first order with Soul Wave, here is {₹100 or ₹150} off your
+> As this is your first order with Soul Wave, here is ₹150 off your
 > next order. Code {CODE}, valid until {date}.
 >
 > *[Shop with my coupon button. The code is applied for them.]*
@@ -1039,7 +1052,7 @@ the coupon is still unused.
 >
 > Remember the coupon from your last order? There's still time to use it!
 >
-> **Your benefit: {₹100 or ₹150} off**
+> **Your benefit: ₹150 off**
 > {CODE}
 > valid until {date}
 >
@@ -1246,9 +1259,11 @@ just landed.
 > Warmly,
 > Team Soul Wave
 
-**This email is out of date.** It still offers "a Combo or Super Combo", and
-Super Combo was deleted in the October restructure. The line should read
-"₹150 with a Combo". Fix it in the plugin, not the theme.
+**This email is out of date on two counts.** It still offers "a Combo or
+Super Combo", and Super Combo was deleted in the October restructure. It also
+still splits the coupon into ₹100 and ₹150, and the coupon became a flat ₹150
+for everybody on 6 November. The replacement paragraph is written out in
+`ABANDONED-CART-COPY-TO-PASTE.md`. Fix it in the plugin, not the theme.
 
 ---
 
