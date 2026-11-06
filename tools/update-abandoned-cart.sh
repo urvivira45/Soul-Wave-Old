@@ -1,4 +1,20 @@
 #!/bin/bash
+# SUPERSEDED on 6 November 2026. DO NOT RUN.
+#
+# This applied the old plan: Buy 2 Get 1 Free mentioned in all three
+# abandoned cart emails. Urvi's rewrite says the opposite, and the offer now
+# appears in A3 only. A1 and A2 must not mention it, and A2 loses its coupon
+# paragraph entirely rather than having it reworded.
+#
+# Running this would put the offer into A1 and A2, which is now wrong.
+# The three emails are rewritten in full as part of the new flow instead.
+
+echo "This script is superseded and does nothing."
+echo "The abandoned cart emails are rewritten in full under the new flow:"
+echo "  A1 no offer, A2 no offer and no coupon line, A3 carries the offer."
+exit 1
+
+# ---- original script kept below for reference, never reached ----
 # Update the three abandoned cart emails on the live site.
 #
 # These live in the Cart Abandonment plugin's own database table, not in the
