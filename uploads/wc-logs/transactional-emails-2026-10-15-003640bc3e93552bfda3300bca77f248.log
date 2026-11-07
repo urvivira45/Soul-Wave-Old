@@ -1,0 +1,23 @@
+2026-10-15T07:17:27+00:00 WARNING Email "" failed to send: You must provide at least one recipient email address. CONTEXT: {"email_type":"","status":"failed","recipient":"guest"}
+2026-10-15T07:17:39+00:00 WARNING Email "" failed to send: You must provide at least one recipient email address. CONTEXT: {"email_type":"","status":"failed","recipient":"guest"}
+2026-10-15T07:17:39+00:00 WARNING Email "" failed to send: You must provide at least one recipient email address. CONTEXT: {"email_type":"","status":"failed","recipient":"guest"}
+2026-10-15T08:55:43+00:00 WARNING Email "" failed to send: You must provide at least one recipient email address. CONTEXT: {"email_type":"","status":"failed","recipient":"guest"}
+2026-10-15T08:55:43+00:00 WARNING Email "" failed to send: You must provide at least one recipient email address. CONTEXT: {"email_type":"","status":"failed","recipient":"guest"}
+2026-10-15T08:55:44+00:00 WARNING Email "" failed to send: You must provide at least one recipient email address. CONTEXT: {"email_type":"","status":"failed","recipient":"guest"}
+2026-10-15T10:59:11+00:00 INFO Email "" sent CONTEXT: {"email_type":"","status":"sent","recipient":"guest"}
+2026-10-15T18:29:22+00:00 INFO Email "" sent CONTEXT: {"email_type":"","status":"sent","recipient":"guest"}
+2026-10-15T18:46:57+00:00 INFO Email "" sent CONTEXT: {"email_type":"","status":"sent","recipient":"guest"}
+2026-10-15T18:47:21+00:00 INFO Email "" sent CONTEXT: {"email_type":"","status":"sent","recipient":"guest"}
+2026-10-15T18:49:07+00:00 INFO Email "" sent CONTEXT: {"email_type":"","status":"sent","recipient":"guest"}
+2026-10-15T18:49:31+00:00 INFO Email "" sent CONTEXT: {"email_type":"","status":"sent","recipient":"guest"}
+2026-10-15T19:12:49+00:00 INFO Email "customer_processing_order" for order #834 sent CONTEXT: {"email_type":"customer_processing_order","status":"sent","recipient":"guest","order":834}
+2026-10-15T19:12:49+00:00 INFO Email "sw_dispatched" for order #834 sent CONTEXT: {"email_type":"sw_dispatched","status":"sent","recipient":"guest","order":834}
+2026-10-15T19:12:49+00:00 INFO Email "customer_completed_order" for order #834 sent CONTEXT: {"email_type":"customer_completed_order","status":"sent","recipient":"guest","order":834}
+2026-10-15T19:12:49+00:00 INFO Email "" sent CONTEXT: {"email_type":"","status":"sent","recipient":"guest"}
+2026-10-15T19:12:49+00:00 INFO Email "" sent CONTEXT: {"email_type":"","status":"sent","recipient":"guest"}
+2026-10-15T19:12:49+00:00 INFO Email "customer_partially_refunded_order" for order #834 sent CONTEXT: {"email_type":"customer_partially_refunded_order","status":"sent","recipient":"guest","order":834}
+2026-10-15T19:12:49+00:00 INFO Email "" sent CONTEXT: {"email_type":"","status":"sent","recipient":"guest"}
+2026-10-15T19:12:49+00:00 INFO Email "" sent CONTEXT: {"email_type":"","status":"sent","recipient":"guest"}
+2026-10-15T19:12:49+00:00 INFO Email "" sent CONTEXT: {"email_type":"","status":"sent","recipient":"guest"}
+2026-10-15T19:18:30+00:00 INFO Email "sw_dispatched" for order #841 sent CONTEXT: {"email_type":"sw_dispatched","status":"sent","recipient":"guest","order":841}
+2026-10-15T19:18:30+00:00 INFO Email "customer_completed_order" for order #841 sent CONTEXT: {"email_type":"customer_completed_order","status":"sent","recipient":"guest","order":841}

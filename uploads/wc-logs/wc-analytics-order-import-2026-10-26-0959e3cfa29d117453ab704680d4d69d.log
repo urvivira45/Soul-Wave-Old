@@ -1,0 +1,4 @@
+2026-10-26T00:01:02+00:00 INFO Starting batch import. Cursor: 2026-10-25 10:21:48 (ID: 942), batch size: 100
+2026-10-26T00:01:02+00:00 INFO Batch import completed. Processed: 3/3 orders in 0.03 seconds. Cursor: 2026-10-25 13:47:35 (ID: 948)
+2026-10-26T12:01:02+00:00 INFO Starting batch import. Cursor: 2026-10-25 13:47:35 (ID: 948), batch size: 100
+2026-10-26T12:01:02+00:00 INFO No orders to process

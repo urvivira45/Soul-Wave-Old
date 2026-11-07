@@ -1,0 +1,71 @@
+2026-10-11T09:27:44+00:00 INFO Running webhook cron.
+2026-10-11T09:27:44+00:00 INFO Webhook cron execution completed.
+2026-10-11T09:28:21+00:00 INFO Running webhook cron.
+2026-10-11T09:28:21+00:00 INFO Webhook cron execution completed.
+2026-10-11T10:36:46+00:00 INFO Running webhook cron.
+2026-10-11T10:36:46+00:00 INFO Webhook cron execution completed.
+2026-10-11T10:42:56+00:00 INFO Running webhook cron.
+2026-10-11T10:42:56+00:00 INFO Webhook cron execution completed.
+2026-10-11T10:43:13+00:00 INFO Running webhook cron.
+2026-10-11T10:43:13+00:00 INFO Webhook cron execution completed.
+2026-10-11T10:48:18+00:00 INFO Running webhook cron.
+2026-10-11T10:48:18+00:00 INFO Webhook cron execution completed.
+2026-10-11T10:58:51+00:00 INFO Running webhook cron.
+2026-10-11T10:58:51+00:00 INFO Webhook cron execution completed.
+2026-10-11T11:04:55+00:00 INFO Running webhook cron.
+2026-10-11T11:04:55+00:00 INFO Webhook cron execution completed.
+2026-10-11T11:16:43+00:00 INFO Running webhook cron.
+2026-10-11T11:16:43+00:00 INFO Webhook cron execution completed.
+2026-10-11T11:18:21+00:00 INFO Running webhook cron.
+2026-10-11T11:18:21+00:00 INFO Webhook cron execution completed.
+2026-10-11T11:23:28+00:00 INFO Running webhook cron.
+2026-10-11T11:23:28+00:00 INFO Webhook cron execution completed.
+2026-10-11T11:35:30+00:00 INFO 1cc hmac secret is Added/Updated
+2026-10-11T11:35:30+00:00 INFO Running webhook cron.
+2026-10-11T11:35:30+00:00 INFO Webhook cron execution completed.
+2026-10-11T11:37:43+00:00 INFO Called process_payment with params order_id 781
+2026-10-11T11:37:43+00:00 INFO Set transient with key razorpay_wc_order_id params order_id 781
+2026-10-11T11:37:43+00:00 INFO getRazorpayPaymentParams 781
+2026-10-11T11:37:43+00:00 INFO createOrGetRazorpayOrderId 781 and is1ccCheckout is set to no
+2026-10-11T11:37:43+00:00 INFO Called createOrGetRazorpayOrderId with params orderId 781 and is_magic_checkout_order is set to no
+2026-10-11T11:37:43+00:00 INFO razorpayOrderId  | sessionKey razorpay_order_id781
+2026-10-11T11:37:43+00:00 INFO Called createRazorpayOrderId with params orderId 781 and sessionKey razorpay_order_id781
+2026-10-11T11:37:43+00:00 INFO Called getOrderCreationData with params orderId 781
+2026-10-11T11:37:43+00:00 INFO Called getOrderCreationData with params orderId 781 and is1ccOrder is set to no
+2026-10-11T11:37:43+00:00 INFO For order 781
+2026-10-11T11:37:43+00:00 INFO {"receipt":"781","amount":269700,"currency":"INR","payment_capture":1,"app_offer":0,"notes":{"woocommerce_order_id":"781","woocommerce_order_number":"781"}}
+2026-10-11T11:37:44+00:00 ERROR {"message":"Too many requests"}
+2026-10-11T11:37:44+00:00 INFO Meta data saved for Order ID 781 with key razorpay_order_id781 and value order_TmaT3RIVqObKYw.
+2026-10-11T11:37:44+00:00 INFO For order session key razorpay_order_id781
+2026-10-11T11:38:31+00:00 INFO Running webhook cron.
+2026-10-11T11:38:31+00:00 INFO Webhook cron execution completed.
+2026-10-11T11:53:56+00:00 INFO Running webhook cron.
+2026-10-11T11:53:56+00:00 INFO Webhook cron execution completed.
+2026-10-11T13:17:09+00:00 INFO Running webhook cron.
+2026-10-11T13:17:09+00:00 INFO Webhook cron execution completed.
+2026-10-11T13:24:39+00:00 INFO Running webhook cron.
+2026-10-11T13:24:39+00:00 INFO Webhook cron execution completed.
+2026-10-11T13:24:53+00:00 INFO Called process_payment with params order_id 783
+2026-10-11T13:24:53+00:00 INFO Set transient with key razorpay_wc_order_id params order_id 783
+2026-10-11T13:24:53+00:00 INFO getRazorpayPaymentParams 783
+2026-10-11T13:24:53+00:00 INFO createOrGetRazorpayOrderId 783 and is1ccCheckout is set to no
+2026-10-11T13:24:53+00:00 INFO Called createOrGetRazorpayOrderId with params orderId 783 and is_magic_checkout_order is set to no
+2026-10-11T13:24:53+00:00 INFO razorpayOrderId  | sessionKey razorpay_order_id783
+2026-10-11T13:24:53+00:00 INFO Called createRazorpayOrderId with params orderId 783 and sessionKey razorpay_order_id783
+2026-10-11T13:24:53+00:00 INFO Called getOrderCreationData with params orderId 783
+2026-10-11T13:24:53+00:00 INFO Called getOrderCreationData with params orderId 783 and is1ccOrder is set to no
+2026-10-11T13:24:53+00:00 INFO For order 783
+2026-10-11T13:24:53+00:00 INFO {"receipt":"783","amount":124900,"currency":"INR","payment_capture":1,"app_offer":0,"notes":{"woocommerce_order_id":"783","woocommerce_order_number":"783"}}
+2026-10-11T13:24:53+00:00 INFO Meta data saved for Order ID 783 with key razorpay_order_id783 and value order_TmcIGND4aadmkv.
+2026-10-11T13:24:53+00:00 INFO For order session key razorpay_order_id783
+2026-10-11T13:28:16+00:00 INFO Called check_razorpay_response: wc_order_NFfvT3mh8xT8z and POST data is {"razorpay_payment_id":"pay_TmcLcnnqnkFxc6","razorpay_order_id":"order_TmcIGND4aadmkv","razorpay_signature":"5f104bdb4e023e03daac580c18d5d46cae70285c05099178e603a4a9e88720b2"}
+2026-10-11T13:28:16+00:00 INFO HPOS is enabled and order status: pending
+2026-10-11T13:28:16+00:00 INFO Get order id in check_razorpay_response: orderId 783
+2026-10-11T13:28:16+00:00 INFO verifySignature orderId: 783
+2026-10-11T13:28:16+00:00 INFO verifySignature attr
+2026-10-11T13:28:16+00:00 INFO {"razorpay_payment_id":"pay_TmcLcnnqnkFxc6","razorpay_signature":"5f104bdb4e023e03daac580c18d5d46cae70285c05099178e603a4a9e88720b2","razorpay_order_id":"order_TmcIGND4aadmkv"}
+2026-10-11T13:28:16+00:00 INFO updateOrder orderId: 783 , razorpayPaymentId: pay_TmcLcnnqnkFxc6 , success: 1
+2026-10-11T13:28:16+00:00 INFO Order details check initiated step 1 for the orderId: 783
+2026-10-11T13:28:17+00:00 INFO Woocommerce orderId: 783 processed through callback
+2026-10-11T13:28:17+00:00 INFO Running webhook cron.
+2026-10-11T13:28:17+00:00 INFO Webhook cron execution completed.

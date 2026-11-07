@@ -1,0 +1,5 @@
+2026-10-13T07:01:02+00:00 INFO Email "cancelled_order" for order #797 sent CONTEXT: {"email_type":"cancelled_order","status":"sent","recipient":"urvi","order":797}
+2026-10-13T07:01:03+00:00 INFO Email "cancelled_order" for order #798 sent CONTEXT: {"email_type":"cancelled_order","status":"sent","recipient":"urvi","order":798}
+2026-10-13T09:08:35+00:00 NOTICE Email "customer_new_account" for user #0 not sent: no_recipient CONTEXT: {"email_type":"customer_new_account","status":"skipped","recipient":"guest","reason":"no_recipient","user":0}
+2026-10-13T16:30:37+00:00 INFO Email "customer_processing_order" for order #801 sent CONTEXT: {"email_type":"customer_processing_order","status":"sent","recipient":"guest","order":801}
+2026-10-13T16:34:00+00:00 INFO Email "customer_processing_order" for order #801 sent CONTEXT: {"email_type":"customer_processing_order","status":"sent","recipient":"guest","order":801}
