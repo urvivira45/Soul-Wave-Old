@@ -1,39 +1,40 @@
 # Soul Wave: all emails and messages, for editing
 
-**This is the editing copy.** Everything the shop says to a customer, in one
-place. Mark it up however you like: strike things out, rewrite a paragraph,
-write "cut this" in the margin. Send it back and I will put the changes into
-the real templates.
+**This is the editing copy, as it went live on 7 November 2026.** Everything
+the shop says to a customer, in one place. Mark it up however you like and
+send it back.
 
-**Please do not edit the live templates and this file at the same time.** Pick
-one. If you edit the templates yourself, tell me and I will regenerate this
-document from them instead.
+Under each message there is a **VERDICT** line. Change it to `KEEP`, or
+`CHANGE` with your rewrite underneath, or `CUT`.
 
 ## Rules that apply to every line
 
 1. **No em dashes and no en dashes.** Ranges are written "5 to 7".
 2. **"Punch Needle" is always capitalised.**
 3. **No health, mental health or therapeutic claims.**
-4. Support hours: **Monday to Saturday, 11 AM to 7 PM**, replies within 24 to
-   48 hours outside those.
+4. Support hours: **Monday to Saturday, 11 AM to 7 PM**, same-day replies,
+   next working day for out-of-hours messages.
 5. Delivery **5 to 7 days** after dispatch; dispatch **24 to 48 hours** on
    working days.
-
-## How to mark it up
-
-Under each message there is a **VERDICT** line. Change it to one of:
-
-- `KEEP` if it is fine as it is
-- `CHANGE` and then write what you want underneath
-- `CUT` if the message should not be sent at all
 
 ---
 
 
 # Appendix A: every email, in full
 
-The actual words. Where a value is filled in at send time it is shown in
-braces, like {first name}. Edit locations are in section 7.
+The actual words, as deployed on 7 November 2026. Where a value is filled in
+at send time it is shown in braces, like {first name}.
+
+**Every email ends with the same footer**, so it is written once here rather
+than repeated under each one:
+
+> Questions? Reply to this email or **WhatsApp us**. We reply the same day,
+> Monday to Saturday, 11 AM to 7 PM. Messages that come in late in the evening
+> or outside these hours get a reply the next working day.
+
+"WhatsApp us" is a link that opens the Soul Wave chat. **No other contact line
+appears in any email body.** The review button and the unboxing video button
+are not contact lines and stay where they are.
 
 ---
 
@@ -44,8 +45,11 @@ braces, like {first name}. Edit locations are in section 7.
 **Sent:** the moment payment succeeds (status Processing).
 **Subject:** Your Soul Wave order is confirmed 🌊
 **Heading:** Your order is confirmed
-**Attached:** PDF invoice
+**Attached:** PDF invoice. **This is the only email the invoice is attached
+to**, because it is the email about the money.
 
+> Hi {first name},
+>
 > Your Soul Wave order is confirmed! We're so happy you've chosen to create
 > something with us.
 >
@@ -60,18 +64,14 @@ braces, like {first name}. Edit locations are in section 7.
 > Your order will be dispatched within 24 to 48 hours on working days (Monday
 > to Friday). Your invoice is attached to this email.
 >
-> One small favour for when your kit arrives: please record a continuous
-> unboxing video while opening your package. If anything is missing or
-> damaged, this helps us resolve the issue quickly.
->
-> Is this kit a gift? You can simply forward the tutorial and support details
-> to them once it arrives, and we'll take care of them too.
->
 > Until then, get ready for a little time to yourself, some colourful yarn,
 > and the joy of making something with your own hands.
 >
 > Weave Your Peace 🌊
 > Team Soul Wave
+
+The unboxing video is **not** asked for here. It is asked for in E2, when the
+kit is actually moving.
 
 ---
 
@@ -88,7 +88,6 @@ braces, like {first name}. Edit locations are in section 7.
 tracking link.**
 **Subject:** A little something colourful is headed your way 💛
 **Heading:** On its way to you
-**Attached:** PDF invoice
 
 > Your Soul Wave kit has been dispatched! We can't wait for you to open it
 > and get started.
@@ -119,48 +118,37 @@ tracking link.**
 
 ---
 
-## E3, Delivered and coupon
+## E3, Delivery and support
 
 **Sent:** when you set the order to Completed, which means **delivered**.
-**Subject:** Your next little creative adventure starts here 🌊
-**Heading:** Your next little creative adventure starts here
-**Attached:** PDF invoice
-**Carries:** the store credit coupon, and the unboxing video button
+**Subject:** Your Soul Wave kit has reached you 🌊
+**Heading:** Your kit is here!
+**No coupon and no invoice.** This email is purely "it has arrived, here is
+how to get help".
 
+> Hi {first name},
+>
 > Your Soul Wave kit should have reached you by now. We hope everything
-> arrived safely! If anything is missing or damaged, please send us your
-> unboxing video on WhatsApp within 3 days of delivery and we'll help you
-> sort it out.
+> arrived safely!
 >
-> *[Send My Unboxing Video button, opens WhatsApp with the message started]*
+> **[ in a separate highlighted box ]**
 >
-> Ready to make your first stitches? Scan the QR code on your video tutorial
-> card. Follow along at your own pace and replay any step whenever you need
-> to.
+> > **Need a little help? We're right here!**
+> > If anything is missing or damaged, send us your continuous unboxing video
+> > within 3 days of delivery. We'll look into it and help you sort it out.
+> >
+> > *[Send Your Unboxing Video on WhatsApp]*
 >
-> Keep the other cards in your package handy as you begin.
+> **Ready to make your first stitches?**
+> Scan the QR code on your video tutorial card to get started.
 >
-> If this kit is for someone special, just pass this email on to them.
-> Everything they need to get started is right here.
+> If you feel stuck anywhere while creating, just WhatsApp us. A real person
+> from our team will be happy to help you. 💛
 >
-> You don't have to figure it all out alone. If you get stuck, message us on
-> WhatsApp. We're available Monday to Saturday, 11 AM to 7 PM, and if we miss
-> your message, we'll reply within 24 to 48 hours.
->
-> **A little something for your next creative moment 💛**
-> As a thank-you, here's a coupon for your next order:
->
-> As this is your first order with Soul Wave, here is ₹150 off your
-> next order. Code {CODE}, valid until {date}.
->
-> *[Shop with my coupon button. The code is applied for them.]*
->
-> For now, get comfortable, pick up your Punch Needle, and enjoy the process.
-> There's no rush to finish. The joy is in making.
+> We hope you enjoy your first stitches and the little creative moment ahead.
 >
 > Weave Your Peace 🌊
-> Urvi
-> Founder, Soul Wave
+> Team Soul Wave
 
 ---
 
@@ -171,11 +159,13 @@ tracking link.**
 
 ---
 
-## E4, Review request
+## E4, Thank you, review and coupon
 
-**Sent:** 48 hours after the order is marked Completed. Once per order.
-**Subject:** How's your first Punch Needle going? 🌼
-**Heading:** How's your first Punch Needle going? 🌼
+**Sent:** 48 hours after E3, and **only if no complaint is open.** Always
+sends otherwise. **The coupon is created when this trigger fires**, so the
+90 days start when the customer actually has it.
+**Subject:** A little thank-you from us 💛
+**Heading:** Thank you for creating with us 🌼
 
 > Hi {first name},
 >
@@ -189,14 +179,19 @@ tracking link.**
 > Your feedback helps us improve and helps other beginners know what to expect
 > before they try Punch Needle.
 >
-> *[Share a Google Review button]*
+> *[Share a Google Review]*
 >
-> *[Tell Us on WhatsApp link]*
+> **[ in a separate highlighted box ]**
 >
-> Or simply reply to this email.
+> > **A little something for your next creative moment 💛**
+> > As a thank-you for your first order, here's ₹150 off your next one.
+> > **Code: {CODE}**
+> > Valid until: {date}
+> >
+> > *[Shop with My Coupon]*
 >
-> If anything hasn't gone as expected, please reach out to us first. We're
-> here to help.
+> This coupon can't be combined with other offers. We'll always apply the
+> better one for you at checkout.
 >
 > Thank you for choosing to create with us. It genuinely means a lot to our
 > little team.
@@ -205,7 +200,9 @@ tracking link.**
 > Urvi
 > Founder, Soul Wave
 
-**If the Google review link in Settings is empty, this email never sends.**
+The review button is drawn only when the Google review link is set. **The
+email itself always sends.** It used to be cancelled entirely when that field
+was empty, which silently cancelled the coupon too.
 
 ---
 
@@ -218,8 +215,8 @@ tracking link.**
 
 ## E5, Coupon reminder
 
-**Sent:** day 75 of the coupon's 90, so 15 days before it expires. Only if
-the coupon is still unused.
+**Sent:** day 75 of the coupon's 90, so 15 days before it expires. Only if the
+coupon is unused.
 **Subject:** Your Soul Wave coupon expires in 15 days 💛
 
 > Hi {first name},
@@ -230,7 +227,7 @@ the coupon is still unused.
 > {CODE}
 > valid until {date}
 >
-> *[Use My Coupon button, applies the code for them]*
+> *[Use My Coupon]*
 >
 > **Something new to create next**
 >
@@ -238,17 +235,22 @@ the coupon is still unused.
 >
 > *[the three most recently published kits, as cards]*
 >
+> **Buy 2 Get 1 Free**
+> Add any 3 kits to your bag and one is on us. No code needed. The offer is
+> applied automatically at checkout.
+>
+> Only one offer applies per order. We'll use whichever saves you more.
+>
 > Whether it's a new design for you or something for someone you love, your
 > next project is waiting.
 >
+> *[Explore All Designs]*
+>
 > Weave Your Peace 🌊
 > Team Soul Wave
->
-> Questions? Message us on WhatsApp, a real person replies, Monday to
-> Saturday, 11 AM to 7 PM.
 
-This is **the only marketing email the shop sends.** It exists because
-unredeemed credit brings nobody back.
+The offer paragraph appears only while the offer is running. **This is the
+only marketing email the shop sends.**
 
 ---
 
@@ -267,10 +269,8 @@ unredeemed credit brings nobody back.
 
 > *[refund amount and order details]*
 >
-> How long it takes to show in your account depends on your payment method
-> and bank.
->
-> If you have any questions, reply to this email or message us on WhatsApp.
+> Your refund has been processed through Razorpay and takes 5 to 7 working
+> days to reach your account.
 >
 > Thank you for giving Soul Wave a try. We hope to create something with you
 > another time.
@@ -278,7 +278,7 @@ unredeemed credit brings nobody back.
 > Weave Your Peace 🌊
 > Team Soul Wave
 
-Remember this email does **not** move the money. See section 12.
+This email does **not** move the money. See section 12.
 
 ---
 
@@ -294,6 +294,8 @@ Remember this email does **not** move the money. See section 12.
 **Sent:** whenever somebody asks for a code at /my-account/.
 **Subject:** Your Soul Wave sign-in code
 
+> Hi there,
+>
 > Your sign-in code is:
 >
 > **{123456}**
@@ -302,8 +304,6 @@ Remember this email does **not** move the money. See section 12.
 > ignore this email.
 >
 > Team Soul Wave
->
-> Having trouble? Message us on WhatsApp.
 
 The code itself is never stored, only a hash of it. Three codes per address
 per hour.
@@ -324,8 +324,6 @@ who get an account by ordering.
 **Subject:** Welcome to the Soul Wave Club 🌊
 **Heading:** Welcome to the Soul Wave Club
 
-There are **two versions**, chosen by whether their cart has anything in it.
-
 > Hi there,
 >
 > Welcome to the Soul Wave Club! We're so happy you're here.
@@ -341,35 +339,28 @@ There are **two versions**, chosen by whether their cart has anything in it.
 > Every Soul Wave kit comes with the materials you need, a step-by-step video
 > tutorial, and WhatsApp support whenever you need a little guidance.
 
-**If their cart has something in it**, it continues:
+**If their cart has something in it:**
 
 > **Still thinking about it?**
->
 > That's completely okay. Your first Punch Needle project should feel
 > exciting, not intimidating. Here's what caught your eye:
 >
-> *[their cart]*
->
-> *[Return to My Cart button]*
+> *[their cart]* *[Return to My Cart]*
 
-**If their cart is empty**, it continues instead:
+**If their cart is empty:**
 
 > **Find a design that feels like you**
 >
-> *[the three most recently published kits]*
->
-> *[Explore All Designs button]*
+> *[the three most recently published kits]* *[Explore All Designs]*
 
-Both versions then carry the offer, **only while it is running**:
+**Both versions then carry the offer, while it is running:**
 
-> **Buy 2 kits, get 1 free**
-> Add any 3 kits to your bag and the lowest priced one comes off the total.
-> No code needed, it is applied for you at checkout.
+> **Buy 2 Get 1 Free**
+> Add any 3 kits to your bag and one is on us. No code needed. The offer is
+> applied automatically at checkout.
 
-and end:
+**and end:**
 
-> Have a question before you begin? **Ask Us on WhatsApp**
->
 > We can't wait to see what you create.
 >
 > Weave Your Peace 🌊
@@ -377,7 +368,7 @@ and end:
 > Founder, Soul Wave
 
 The greeting is "Hi there," because the popup asks only for a number and an
-email, so there is no name. Of 31 carts captured in testing, two had one.
+email, so there is no name.
 
 ---
 
@@ -386,7 +377,15 @@ email, so there is no name. Of 31 carts captured in testing, two had one.
 **Edited at WooCommerce → Cart Abandonment → Templates**, not in the theme. A
 cart counts as abandoned 15 minutes after the last activity.
 
-`{{...}}` are the plugin's own placeholders.
+`{{...}}` are the plugin's own placeholders. All three carry the standard
+footer.
+
+**The offer appears in A3 only.** A1 and A2 do not mention it, and the coupon
+is never mentioned before a purchase.
+
+**These three cannot switch the offer off by themselves.** The theme's copy
+disappears the day the offer ends; this does not. When the offer stops, the
+A3 paragraph and its subject have to be changed by hand.
 
 ---
 
@@ -397,7 +396,7 @@ cart counts as abandoned 15 minutes after the last activity.
 
 ---
 
-## Abandoned 1, after 1 hour
+## A1, after 1 hour
 
 **Subject:** Your evening could look a little different
 **Skipped** for somebody who has just joined the club, because E8 has only
@@ -421,15 +420,8 @@ just landed.
 >
 > Already have a Punch Needle? You can choose your kit without one, too.
 >
-> Have a question before you begin? Just reply to this email.
->
 > Warmly,
 > Team Soul Wave
->
-> Soul Wave, Mumbai. Weave Your Peace.
-> Questions? Message us on WhatsApp, a real person replies.
->
-> {{cart.unsubscribe}}
 
 ---
 
@@ -440,7 +432,7 @@ just landed.
 
 ---
 
-## Abandoned 2, after 24 hours
+## A2, after 24 hours
 
 **Subject:** You won't be doing this alone
 
@@ -459,26 +451,15 @@ just landed.
 > - **You learn by watching.** Step-by-step video tutorials show you exactly
 >   what to do, and you can pause and replay them as often as you like.
 >
-> And whenever you feel stuck, message us on WhatsApp. A real person from our
-> team will reply within 24 to 48 hours, Monday to Saturday. Send us a photo
-> of your piece and we will help you sort it out.
+> And whenever you feel stuck, message us on WhatsApp. Send us a photo of your
+> piece and a real person from our team will help you sort it out.
 >
 > Learning something new should feel exciting, not intimidating.
 >
 > *[Finish My Order]*
 >
-> A little bonus: order today and we send you a welcome coupon afterwards,
-> ₹100 off your next kit. ₹150 with a Combo or Super Combo. Perfect for your
-> second design, or a gift for someone you love.
->
 > Warmly,
 > Team Soul Wave
-
-**This email is out of date on two counts.** It still offers "a Combo or
-Super Combo", and Super Combo was deleted in the October restructure. It also
-still splits the coupon into ₹100 and ₹150, and the coupon became a flat ₹150
-for everybody on 6 November. The replacement paragraph is written out in
-`ABANDONED-CART-COPY-TO-PASTE.md`. Fix it in the plugin, not the theme.
 
 ---
 
@@ -489,9 +470,9 @@ for everybody on 6 November. The replacement paragraph is written out in
 
 ---
 
-## Abandoned 3, after 72 hours
+## A3, after 72 hours
 
-**Subject:** Is this for me? (Yes, it is)
+**Subject:** Is this for me? (Yes, and your third kit can be free)
 
 > Hi {{customer.firstname}},
 >
@@ -514,12 +495,15 @@ for everybody on 6 November. The replacement paragraph is written out in
 > You do not have to wait until you feel creative, confident, or ready.
 > Sometimes, you just have to begin.
 >
+> **Buy 2 Get 1 Free**
+> Add any 3 kits to your bag and one is on us. No code needed. The offer is
+> applied automatically at checkout.
+>
 > *[Finish My Order]*
 >
 > {{cart.product.table}}
 >
-> Want a different design, or thinking of gifting one? **See all our
-> designs**
+> Want a different design, or thinking of gifting one? **See all our designs**
 >
 > I would love for you to experience your first Soul Wave moment.
 >
@@ -536,9 +520,6 @@ order screen, already filled in with that customer's details. W5 to W8 are
 the four weekly check-ins, sent from **WooCommerce → Check-ins** on Saturdays
 at 16:00.
 
-"Quick replies" are what to set up in the WhatsApp Business app. They are
-never put in the message.
-
 ---
 
 **VERDICT:** KEEP / CHANGE / CUT
@@ -550,18 +531,13 @@ never put in the message.
 
 ## W1, Order confirmed
 
-Goes out with E1.
+Goes out with E1. No unboxing ask: that is W2's job.
 
 > Hi {name}! 🌼 Thank you for your Soul Wave order!
 >
 > Order {number} is confirmed and will be dispatched within 24 to 48 hours on
-> working days (Monday to Friday).
->
-> We check every kit before packing and test the Punch Needle if your order
-> includes one.
->
-> A little reminder: please record a continuous unboxing video when your kit
-> arrives. 💛
+> working days (Monday to Friday). We check every kit before packing and test
+> the Punch Needle if your order includes one. 💛
 >
 > Weave Your Peace 🌊
 > Team Soul Wave
@@ -580,14 +556,12 @@ Goes out with E1.
 ## W2, Dispatched
 
 Goes out with E2. **The button is blocked until the tracking link is on the
-order**, and says so.
+order.**
 
 > Hi {name}! 💛 Your Soul Wave kit is on its way!
 >
 > Most orders arrive within 5 to 7 days. Please record a continuous unboxing
 > video while opening your package. 📦
->
-> The tutorial card inside your kit will help you get started! 🌼
 >
 > Weave Your Peace 🌊
 > Team Soul Wave
@@ -603,30 +577,19 @@ order**, and says so.
 
 ---
 
-## W3, Delivered and coupon
+## W3, Delivered and support
 
-Goes out with E3, on delivery.
-**Quick replies:** Arrived safely 👍 / Something is wrong
+Goes out with E3, on delivery. **No coupon**: that travels with W4.
 
 > Hi {name}! 🌼 Has your Soul Wave kit arrived safely?
 >
-> If anything is missing or damaged, just send us your unboxing video right
-> here within 3 days of delivery and we will sort it out.
+> If anything is missing or damaged, please send us your unboxing video here
+> within 3 days of delivery.
 >
-> Scan the QR code on your tutorial card to begin. Stuck? We are here Monday
-> to Saturday, 11 AM to 7 PM, and if we miss your message we will reply
-> within 24 to 48 hours.
->
-> If this kit is a gift, feel free to share this number with them for help.
-> 💛
->
-> 🎁 Your next-order coupon: ₹{amount} off
-> Code: {CODE}, valid for 90 days.
+> Stuck while creating? Just message us here. We are happy to help! 💛
 >
 > Happy creating! 🌊
 > Team Soul Wave
-
-The coupon paragraph only appears if a coupon exists on that order.
 
 ---
 
@@ -637,24 +600,27 @@ The coupon paragraph only appears if a coupon exists on that order.
 
 ---
 
-## W4, Check-in preference and the gift question
+## W4, Gift question and coupon
 
-Sent **the day after W3**, deliberately a separate message: different
-question, different day.
-**Quick replies:** It is for me / It is a gift
+Sent by hand **after E4 has gone out**, because it quotes the coupon E4
+created. **The button is blocked until the coupon exists**, and says so. Held
+along with E4 if a complaint is open.
 
-> Hi {name}! 🌊 Over the next few weeks, we would love to check in and see how
-> your Punch Needle journey is going.
+> Hi {name}! 🌊
 >
-> Is this kit for you, or did you gift it to someone?
+> We would love to know, is this kit for you or is it a gift for someone?
 >
-> If it is a gift, you can share their WhatsApp number (with their okay 💛)
-> and we will send the check-ins and support to them instead.
+> If it is a gift, you can share their WhatsApp number (with their permission
+> 💛), and we will send the upcoming check-ins and support to them instead.
 >
+> And here is a little thank-you from us! 💛 Get ₹{amount} off your next order
+> with code {CODE}. Valid until {date}.
+>
+> Happy creating! 🌼
 > Team Soul Wave
 
-If they say it is a gift, fill in the **This kit is a gift** box on the
-order. See section 8.
+If they say it is a gift, fill in the **This kit is a gift** box on the order.
+See section 8.
 
 ---
 
@@ -708,7 +674,6 @@ order. See section 8.
 
 ## W7, Check-in week 3, and the review ask
 
-Also has a button on the order screen.
 **Quick replies:** Leave a Review / Tell Us Here
 
 > Hi {name}! 🌼 You have spent a little time creating with Soul Wave now. How
@@ -723,9 +688,9 @@ Also has a button on the order screen.
 >
 > Weave Your Peace 🌊
 
-The review line only appears if the Google review link is set in Settings.
 **When the kit was a gift, this greets the recipient**, because they are the
-person who made the thing being reviewed.
+person who made the thing being reviewed. E4's review ask is a different
+question, asked of the buyer: whether the kit arrived as it should.
 
 ---
 
@@ -768,8 +733,6 @@ Goes out with E5, on day 75.
 > We would love to create with you again! 🌊
 >
 > Shop now: {link that applies the coupon}
-
-Only available when that order has a coupon.
 
 ---
 
