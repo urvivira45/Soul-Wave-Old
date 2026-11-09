@@ -53,12 +53,13 @@ needle.
 The last four were added and published on 9 November 2026, with 50 panels
 each.
 
-**The Combo's photos.** Its main photo is its own (Butterfly Bloom and
-Mountain Escape together). Every other photo in its gallery is a single
-design's own photo, one per *published* design, built by the theme
-(`inc/design-picker.php`), so a new design joins the Combo gallery the day
-it is published. Picking designs on the Combo swaps the main photo to the
-designs picked.
+**The Combo's photos.** People land on its own photo (Butterfly Bloom and
+Mountain Escape together). The thumbnail strip reads: what is in the kit,
+then every published design's own photo, then the Combo photo last. Picking a
+design moves the gallery to that design's photo; zoom and swiping follow, and
+people can move between photos freely after picking. Built by the theme
+(`inc/design-picker.php`, `assets/sw-product.js`), so a new design joins the
+gallery the day it is published.
 
 Regular price on every kit is ₹1,099 (singles) and ₹1,449 (Combo), so the
 "save ₹100" and struck prices are real.
@@ -174,6 +175,35 @@ unrelated to the panel counts. The two will drift apart; that is expected.
 7. Order is created in WooCommerce as **Processing**.
 
 **Guest checkout is off.** An account is created at checkout automatically.
+
+### What the shopper sees along the way
+
+- **Top strip:** one still, bold line, "Buy 2 Get 1 Free | Free Shipping
+  Across India" while the offer runs. With the offer off it shows the usual
+  lines from Appearance → Customize → header HTML 1.
+- **Kit cards on a phone:** the photo fills the card, the name is small, and
+  the price reads "From ₹899" (Combo "From ₹1,249"). Desktop cards keep both
+  needle prices.
+- **Kit page:** the offer card ("Grab the offer before it ends", "BUY 2 KITS,
+  GET 1 FREE", "No code needed | Auto-applied at checkout"), nothing in it
+  clickable. Under it, **You May Also Like**: three kits, the Combo first,
+  then Lovebug, Purrfectly and Butterfly Bloom, skipping the page you are on.
+  That order is `SW_ALSO_FIRST` in `inc/design-picker.php`.
+- **Side cart:** "Shop More, Save More", a 1 / 2 / FREE progress bar and the
+  nudge line; each kit as a card with − and +, a bin, the struck price and
+  "% off"; the free kit at ₹0 with a "1 FREE" tag; suggested designs with a
+  one-tap "+ With needle / + Without needle"; then Subtotal, Buy 2 Get 1 Free,
+  Shipping FREE and Total in one column.
+- **Phone bottom bar:** home, bag and account. While the cart has something
+  in it, the bar becomes bag, total to pay and **View cart**.
+- **Reviews:** one card at a time on a phone, moving on by themselves until
+  somebody touches them.
+- **`/checkout/` is never shown.** WooCommerce's long form is only reachable
+  from the abandoned cart emails; arriving there opens the side cart with
+  Magic Checkout instead. Thank-you and pay pages are untouched.
+- **A paid order stops every reminder for that email.** The abandoned cart
+  plugin cleared only one of a person's carts; the theme clears all of them
+  (`inc/side-cart.php`).
 
 ---
 
@@ -562,6 +592,7 @@ If an unused store credit coupon was attached to that order, delete it in
 | **llms.txt** | 31 questions answered, every kit with prices, the design list read from the catalogue |
 | **robots.txt** | 15 AI crawlers welcomed by name, sitemap declared |
 | **Sitemap** | `sitemap_index.xml`, 19 addresses on 9 November 2026, all returning 200 |
+| **Share previews** | the picture, title and description shown when a link is shared. Kit pages use their own photo. The homepage uses `soul-wave-share.jpg`, 1200×628, cut from the hero photo (Rank Math → Social on the Home page). Nine other pages still share the tall "closing" photo, which apps crop badly: to be replaced, with new descriptions |
 
 The ten questions on each product page include the buy-column accordions
 (Who can enjoy Soul Wave, What's inside your kit, Why Soul Wave over others,
@@ -973,7 +1004,11 @@ cd soulwave-child && rm -rf .git && find . -name '._*' -delete
    backups are stored off the same server, whether the database can be
    restored on its own without restoring the whole account, and what happens
    to them if the account ever lapses.
-10. **The live PHP error log is 4MB (9 November 2026) and growing by 1,000 to
+10. **Share pictures and descriptions for the other pages** (kits page, FAQ,
+    About, Contact, policies, blog) are still the old tall photo and the
+    original descriptions. Homepage done 9 November 2026.
+
+11. **The live PHP error log is 4MB (9 November 2026) and growing by 1,000 to
     2,000 lines a day.** Nearly all entries are the same Astra theme warning
     (`class-astra-builder-ui-controller.php`, "Trying to access array offset
     on value of type bool"). It is the theme's bug, not ours, and nothing is
@@ -1569,3 +1604,31 @@ The panel says **"No phone number on this order, so nothing can be sent."**
 and shows nothing else. A gift recipient's number that is not an Indian
 mobile is refused outright, with the reason in red on the order, because a
 typo here messages a stranger.
+
+---
+
+## 23. Verified on 9 November 2026
+
+Checked on the live site, not assumed. Where a check needed a test order or
+test cart, it was made on the server with all email sending blocked, then
+deleted.
+
+| Area | What was checked | Result |
+|---|---|---|
+| Catalogue | 8 kits load, prices ₹999 / ₹899 (₹1,099 struck), Combo ₹1,349 / ₹1,249 | pass |
+| New designs | Dino-mite, Lovebug, Purrfectly, Cosmic Dreams: own photo, own description, no copied reviews, 50 panels, purchasable | pass |
+| Combo | picker shows all 7 designs; gallery strip kit contents, designs, Combo last; picking moves the gallery; zoom opens the photo on screen | pass |
+| You May Also Like | Combo first, then Lovebug, Purrfectly, Butterfly Bloom, never the page itself | pass |
+| Buy 2 Get 1 Free | 3 new kits: ₹2,897 becomes ₹1,998, cheapest free; Magic Checkout popup shows the saving and charges the discounted amount; paid order records the coupon and a refund note | pass |
+| Store credit with the offer | refused in cart and in the popup with the saved-for-next-time line | pass |
+| Buy now | keeps what is already in the cart; popup opens for the whole cart; a Combo keeps both designs | pass |
+| Side cart | add, −, +, bin, suggestions, totals, offer messages, empty state | pass |
+| Tracking | ViewContent, AddToCart, InitiateCheckout fire in the browser on cached pages; Purchase fires once with the paid amount | pass |
+| Cache | public pages 10 hours; ad links with fbclid / utm served from cache in about 0.05s | pass |
+| Payments safety | Razorpay webhook set up; guest orders never attached to a staff account or an unproved popup account | pass |
+| Abandoned cart | a paid order clears every pending reminder for that email | pass |
+| Crawlers | robots.txt, sitemap, llms.txt (7 designs listed), canonical links, product schema | pass |
+| Share previews | kit pages and homepage correct; nine other pages pending | open |
+| A real payment | not yet made | open |
+
+What is still open is listed in section 22.
