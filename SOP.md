@@ -35,7 +35,7 @@ setting.
 
 ## 2. The catalogue
 
-Four products. Each is a *variable* product whose only variation is the
+Eight products. Each is a *variable* product whose only variation is the
 needle.
 
 | Product | Slug | With needle | Without needle |
@@ -44,6 +44,20 @@ needle.
 | Single, Butterfly Bloom | `single-punch-needle-kit-butterfly-bloom` | ₹999 | ₹899 |
 | Single, You Got This | `single-punch-needle-kit-you-got-this` | ₹999 | ₹899 |
 | Single, Mountain Escape | `single-punch-needle-kit-mountain-escape` | ₹999 | ₹899 |
+| Single, Dino-mite | `single-punch-needle-kit-dino-mite` | ₹999 | ₹899 |
+| Single, Lovebug | `single-punch-needle-kit-lovebug` | ₹999 | ₹899 |
+| Single, Purrfectly | `single-punch-needle-kit-purrfectly` | ₹999 | ₹899 |
+| Single, Cosmic Dreams | `single-punch-needle-kit-cosmic-dreams` | ₹999 | ₹899 |
+
+The last four were added on 9 November 2026 as **drafts**, waiting for their
+panel counts (WooCommerce → Design stock) before they are published.
+
+**The Combo's photos.** Its main photo is its own (Butterfly Bloom and
+Mountain Escape together). Every other photo in its gallery is a single
+design's own photo, one per *published* design, built by the theme
+(`inc/design-picker.php`), so a new design joins the Combo gallery the day
+it is published. Picking designs on the Combo swaps the main photo to the
+designs picked.
 
 Regular price on every kit is ₹1,099 (singles) and ₹1,449 (Combo), so the
 "save ₹100" and struck prices are real.

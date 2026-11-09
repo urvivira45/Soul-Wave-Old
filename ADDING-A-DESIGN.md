@@ -60,6 +60,8 @@ design.
 - No editing the circles. They are generated.
 - No editing the grid. It orders itself.
 - No menu order to set. A new design goes to the end automatically.
+- No Combo photos to add. The Combo's gallery adds the new design's photo
+  by itself once the design is published.
 
 ## Rank Math, worth two minutes
 
