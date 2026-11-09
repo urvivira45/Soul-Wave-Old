@@ -592,7 +592,7 @@ If an unused store credit coupon was attached to that order, delete it in
 | **llms.txt** | 31 questions answered, every kit with prices, the design list read from the catalogue |
 | **robots.txt** | 15 AI crawlers welcomed by name, sitemap declared |
 | **Sitemap** | `sitemap_index.xml`, 19 addresses on 9 November 2026, all returning 200 |
-| **Share previews** | the picture, title and description shown when a link is shared. Kit pages use their own photo. The homepage uses `soul-wave-share.jpg`, 1200×628, cut from the hero photo (Rank Math → Social on the Home page). Nine other pages still share the tall "closing" photo, which apps crop badly: to be replaced, with new descriptions |
+| **Share previews** | the picture, title and description shown when a link is shared. Kit pages use their own photo. The homepage uses `soul-wave-share.jpg`, 1200×628, cut from the hero photo (Rank Math → Social on the Home page). Eight other pages still share the tall "closing" photo, which apps crop badly: to be replaced, with new descriptions |
 
 The ten questions on each product page include the buy-column accordions
 (Who can enjoy Soul Wave, What's inside your kit, Why Soul Wave over others,
@@ -1628,7 +1628,7 @@ deleted.
 | Payments safety | Razorpay webhook set up; guest orders never attached to a staff account or an unproved popup account | pass |
 | Abandoned cart | a paid order clears every pending reminder for that email | pass |
 | Crawlers | robots.txt, sitemap, llms.txt (7 designs listed), canonical links, product schema | pass |
-| Share previews | kit pages and homepage correct; nine other pages pending | open |
+| Share previews | kit pages and homepage correct; eight other pages pending | open |
 | A real payment | not yet made | open |
 
 What is still open is listed in section 22.
