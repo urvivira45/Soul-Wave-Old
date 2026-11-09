@@ -1,7 +1,8 @@
 # Soul Wave: how the website works
 
-**Read this first.** It describes soulwave.co.in as it actually runs on
-5 November 2026. Everything in it was read from the live site, not from
+**Read this first.** It describes soulwave.co.in as it actually runs,
+written 5 November 2026 and checked line by line against the live site on
+9 November 2026. Everything in it was read from the live site, not from
 memory or from old chat logs.
 
 It is written for two readers: Urvi, who runs the shop, and any AI assistant
@@ -49,8 +50,8 @@ needle.
 | Single, Purrfectly | `single-punch-needle-kit-purrfectly` | ₹999 | ₹899 |
 | Single, Cosmic Dreams | `single-punch-needle-kit-cosmic-dreams` | ₹999 | ₹899 |
 
-The last four were added on 9 November 2026 as **drafts**, waiting for their
-panel counts (WooCommerce → Design stock) before they are published.
+The last four were added and published on 9 November 2026, with 50 panels
+each.
 
 **The Combo's photos.** Its main photo is its own (Butterfly Bloom and
 Mountain Escape together). Every other photo in its gallery is a single
@@ -94,10 +95,18 @@ Live right now, switched on with **no end date**.
   *"Your store credit is saved for next time. It cannot be used with Buy 2
   Get 1 Free."*
 
-**Why it is a discount line and not a coupon:** Razorpay Magic Checkout strips
-every coupon from the order before opening the payment popup. A coupon would
-show in the cart and then vanish at payment. Fee lines survive, so the
-discount reaches the actual charge.
+**How it works: a coupon the site applies by itself.** The code is
+`buy2get1free`; nobody ever types it. A plain discount line was tried first:
+the charge came out right, but Razorpay's popup ignored it and showed the full
+price. The popup only understands coupons, so the cart carries this one and
+the popup re-applies it: it shows "₹999 saved with buy2get1free" and charges
+the discounted total. The amount is worked out fresh each time from the cart
+or the order (`inc/offer-b2g1.php`).
+
+There is also a coupon post called **buy2get1free** in Marketing → Coupons,
+with an amount of ₹0. It exists only so the offer appears in the popup's
+coupon list with the line "Add any 3 kits. The lowest-priced one is on us."
+**Do not edit or delete it.** The switch below publishes and hides it.
 
 Switch and end date: **Settings → General → Buy 2 Get 1 Free**.
 
@@ -127,7 +136,8 @@ impossible to find.
 - A single kit uses **one** panel of its design.
 - A Combo uses **one panel of each** of the two chosen designs.
 
-Today: Butterfly Bloom 10, You Got This 14, Mountain Escape 40.
+On 9 November 2026: Butterfly Bloom 40, You Got This 45, Mountain Escape 45,
+and Dino-mite, Lovebug, Purrfectly and Cosmic Dreams 50 each.
 
 A kit becomes unavailable on its own when any design it needs hits zero, and
 the Combo stops offering that design in the picker.
@@ -148,7 +158,8 @@ unrelated to the panel counts. The two will drift apart; that is expected.
 ## 5. How somebody buys
 
 1. Lands on the homepage, the kits page, or a design page.
-2. **Join popup** may appear after two clicks (see section 9).
+2. **Join popup** may appear after two clicks or two screens of scrolling
+   (see section 9). It never opens over the side cart or the payment popup.
 3. On a kit page: picks with or without needle. On the Combo, picks two
    designs; the main photo and thumbnails follow the picks.
 4. **Add to cart** opens the **side drawer**, not the cart page. The bag icon
@@ -221,7 +232,7 @@ screen**, so an order cannot sit frozen and forgotten.
 
 **Checkout drafts:** the orders list will show rows with status
 `checkout-draft`. Those are abandoned Magic Checkout attempts, not orders.
-There are 33 of them today and **zero real orders**.
+There were 29 of them on 9 November 2026 and **zero real orders**.
 
 ---
 
@@ -280,17 +291,15 @@ date passes.
   order. **The cart says so at the moment somebody actually tries**, which is
   where it belongs. Repeating the rule in every message makes it read like a
   catch.
-- **The three abandoned cart emails** mention it, but they live in the plugin
-  and **cannot switch themselves off.** When the offer ends, those three lines
-  must be removed by hand. See `ABANDONED-CART-COPY-TO-PASTE.md`.
+- **The 72 hour abandoned cart email** mentions it (the other two do not), but
+  it lives in the plugin and **cannot switch itself off.** When the offer ends, that line must be
+  removed by hand. See `ABANDONED-CART-COPY-TO-PASTE.md`.
 
 The rule exists because of Super Combo: it was typed into the 24 hour
 abandoned cart email, the product was deleted on 16 October, and the email
 promised it to customers for three weeks. Subjects live in `inc/email-subjects.php`. **Anything typed into WooCommerce →
 Settings → Emails overrides them**, so that screen is the safe place to change
 a subject without touching code.
-
-The **PDF invoice** is attached to E1, E2 and E3.
 
 **Admin alerts** (new order, cancelled, failed) have **no recipient of their
 own set**, so all three fall back to the site's Administration Email Address,
@@ -310,7 +319,7 @@ Edit at **WooCommerce → Cart Abandonment**.
 | 72 hours | Is this for me? (Yes, it is) |
 
 A cart counts as abandoned **15 minutes** after the last activity. To date:
-33 carts captured, **99 emails sent**.
+33 carts captured and 36 emails sent, as of 9 November 2026.
 
 **Two ways a cart is captured:**
 1. Somebody types their email into Magic Checkout and leaves.
@@ -376,7 +385,9 @@ order, because a typo here messages a stranger.
 
 ### The join popup
 
-Appears after **two clicks** on the site. Asks for mobile number and email,
+Appears after **two clicks, or two full screens of scrolling**, and never
+over the side cart or the payment popup. Closed once, it stays away for the
+rest of that visit; joined, it never shows again on that browser. Asks for mobile number and email,
 plus a consent tick. No name, deliberately.
 
 - Indian mobile validated (10 digits, starts 6 to 9).
@@ -385,19 +396,21 @@ plus a consent tick. No name, deliberately.
   per hour.
 - Fires **Lead** / **generate_lead** only. Never AddToCart or Purchase.
 
-**A new address** gets an account, is **signed in immediately**, and sees
+**A new address** gets an account, is **signed in immediately** (remembered
+for 14 days, like signing in with a code), and sees
 *"Welcome to the Soul Wave Club. You are signed in, so carry on shopping."*
 
 **An address that already has an account** is **never signed in** and nothing
 on that account is touched. It sees *"You are already a Soul Wave Club member.
-Welcome back!"* and a Continue shopping button.
+Welcome back!"* and a **Sign in with a code** button, which opens the sign-in
+page with their email filled in and the code already sent.
 *This matters: the form proves nothing, so signing in on a typed address would
 hand over somebody's order history.*
 
 ### Signing in later
 
 `/my-account/` asks for an email and sends a **six digit code**, valid ten
-minutes, three codes per address per hour. An unknown email creates the
+minutes, three codes per address per hour and ten per connection per hour. An unknown email creates the
 account, because the page promises "sign in or create your account".
 
 The account has exactly two tabs: **Orders** and **Profile** (name, email,
@@ -432,9 +445,8 @@ earned ₹150, so spending more earned less. A flat amount cannot do that, and
 it gives one figure to state everywhere.
 
 Change it in `inc/store-credit.php` (`sw_credit_amount`, default 150) or by
-setting the `sw_credit_amount` option. **If you change it, the abandoned cart
-email must be edited by hand**, because it is the one place the figure is
-typed rather than worked out.
+setting the `sw_credit_amount` option. No email has the figure typed in, so
+nothing else needs editing.
 
 The customer never types the code: the button in the email applies it. They
 can also find it in **Orders** on their account, and Magic Checkout offers it
@@ -547,9 +559,9 @@ If an unused store credit coupon was attached to that order, delete it in
 |---|---|
 | **Schema** | Product with sku, brand, price, availability, aggregateRating; FAQPage; BreadcrumbList; Organization; ItemPage; CollectionPage |
 | **FAQ questions in schema** | 10 per product page, 24 on the FAQ page, 7 on the homepage |
-| **llms.txt** | ~3,600 words, 31 questions answered, all four kits with prices |
+| **llms.txt** | 31 questions answered, every kit with prices, the design list read from the catalogue |
 | **robots.txt** | 15 AI crawlers welcomed by name, sitemap declared |
-| **Sitemap** | `sitemap_index.xml`, 15 URLs, all returning 200 |
+| **Sitemap** | `sitemap_index.xml`, 19 addresses on 9 November 2026, all returning 200 |
 
 The ten questions on each product page include the buy-column accordions
 (Who can enjoy Soul Wave, What's inside your kit, Why Soul Wave over others,
@@ -586,8 +598,12 @@ entirely.
 
 ## 15. Caching, and the trap that comes with it
 
-**LiteSpeed page caching is on.** Pages are served as photographs up to a day
-old. Response time went from about 0.75s to 0.08s.
+**LiteSpeed page caching is on.** Pages are served as photographs up to
+**10 hours** old, never 24. Each cached page carries the security token that
+Magic Checkout and the join popup need, and those tokens stop working 12 to 24
+hours after they are made. Keep the cache time (LiteSpeed Cache → Cache → TTL,
+`36000`) under 12 hours or checkout fails on old pages with "Authentication
+failed". Response time went from about 0.75s to 0.08s.
 
 - Cart, checkout and account pages are **never** cached.
 - A logged-in person is **never** served a cached page.
@@ -887,7 +903,8 @@ them is how a day's work gets overwritten.
 
 **What LocalWP is not.** Its database has not been written to since 13 October
 and it is not a copy of the live shop: it holds no real orders, customers or
-reviews. It is a place to try code, not a backup. The backup is section 19.
+reviews. It is a place to try code, not a backup. The backup is "Taking your own
+backup" above.
 
 ---
 
@@ -932,13 +949,10 @@ Honest list of what is unfinished.
    403, but **there is no rule in `.htaccess` producing that**: it is
    LiteSpeed's default handling of dotfiles, so it is not a guarantee. It has
    no function on a web server. Delete it.
-7. **401 macOS `._` files** on the server, and **four stale October files in
-   the theme root** (`sw.css`, `account-page.php`, `design-picker.php`,
-   `otp-login.php`). None is loaded: the theme enqueues `assets/sw.css` and
-   requires `inc/*.php`. They are leftovers from early deploys that had no
-   `--delete`. The next `./tools/deploy.sh --go` removes the four stray files
-   on its own. The `.git` folder and the `._` files are excluded from rsync,
-   so they must be removed by hand, once:
+7. **696 macOS `._` files** on the server (counted 9 November 2026). None is
+   loaded. The four stale October files once in the theme root are already
+   gone. The `.git` folder and the `._` files are excluded from rsync, so they
+   must be removed by hand, once:
 
 ```
 ssh soulwave1@45.199.139.29
@@ -947,18 +961,11 @@ tar -czf ~/theme-backup-$(date +%F).tar.gz soulwave-child
 cd soulwave-child && rm -rf .git && find . -name '._*' -delete
 ```
 
-8. **The 24 hour abandoned cart email is out of date on two counts.** It
-   offers "₹150 with a Combo or Super Combo": Super Combo was deleted in the
-   October restructure, so that has already gone out with the 99 emails sent,
-   and the coupon became a flat ₹150 on 6 November. The
-   replacement wording is written out in
-   `ABANDONED-CART-COPY-TO-PASTE.md`: it needs pasting into WooCommerce →
-   Cart Abandonment by hand, because the plugin's emails are in the database
-   and cannot be deployed from GitHub. Super Combo survives nowhere a visitor
-   can see it: the home and FAQ pages still carry the words in Elementor's
-   unused fallback copy, which is not served, and the 301s in
-   `inc/redirects.php` keep their super-combo URLs on purpose so old links
-   still work.
+8. *(Fixed.)* The abandoned cart emails no longer mention Super Combo or a
+   store credit figure. Super Combo survives nowhere a visitor can see it:
+   the home and FAQ pages still carry the words in Elementor's unused
+   fallback copy, which is not served, and the 301s in `inc/redirects.php`
+   keep their super-combo URLs on purpose so old links still work.
 9. **MilesWeb's backups exist and are daily, but are kept for 7 days only.**
    Confirmed 6 November 2026. See section 20. Anything noticed later than a
    week is unrecoverable from the host, so the weekly copy to the laptop is
@@ -966,8 +973,8 @@ cd soulwave-child && rm -rf .git && find . -name '._*' -delete
    backups are stored off the same server, whether the database can be
    restored on its own without restoring the whole account, and what happens
    to them if the account ever lapses.
-10. **The live PHP error log is 2.4MB and growing by 1,000 to 2,000 lines a
-    day.** All 9,584 entries are the same Astra theme warning
+10. **The live PHP error log is 4MB (9 November 2026) and growing by 1,000 to
+    2,000 lines a day.** Nearly all entries are the same Astra theme warning
     (`class-astra-builder-ui-controller.php`, "Trying to access array offset
     on value of type bool"). It is the theme's bug, not ours, and nothing is
     broken by it, but it buries any real error. Worth raising with Astra or
