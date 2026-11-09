@@ -621,10 +621,10 @@ Two more are not on any screen and fall back to code defaults, which is why
 90). The amount is flat for every first order, so there is no per-product
 figure to look up any more.
 
-**WooCommerce → Design stock** — the panel counts (`sw_design_stock`).
-**WooCommerce → Check-ins** — the Saturday queue.
-**WooCommerce → Cart Abandonment** — the three emails.
-**WooCommerce → Settings → Emails** — subjects and admin recipients.
+**WooCommerce → Design stock**: the panel counts (`sw_design_stock`).
+**WooCommerce → Check-ins**: the Saturday queue.
+**WooCommerce → Cart Abandonment**: the three emails.
+**WooCommerce → Settings → Emails**: subjects and admin recipients.
 
 ---
 
