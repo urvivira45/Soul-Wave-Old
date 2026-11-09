@@ -773,16 +773,17 @@ on a laptop.
 | Repository | Holds |
 |---|---|
 | `urvivira45/Soul-Wave` | this SOP and every other document, the landing page |
-| `urvivira45/soulwave-theme` | the theme: all the code that runs the shop |
+| `urvivira45/soulwave-ecom` | the theme: all the code that runs the shop |
 
-The theme used to have **no remote at all**, and its 93 commits sat inside
-`~/Local Sites/soulwave/app/public/wp-content/themes/`, a folder due to be
-deleted. It now lives at `/Applications/Soul Wave Theme`.
+The theme used to have **no remote at all**. Its working copy is the LocalWP
+folder, `~/Local Sites/soulwave/app/public/wp-content/themes/soulwave-child`
+(see "LocalWP stays" below). A second clone, `/Applications/Soul Wave Theme`,
+was made on 5 November and is **not** used: do not edit or deploy from it.
 
 ### Deploying a code change
 
 ```
-cd "/Applications/Soul Wave Theme"
+cd ~/"Local Sites/soulwave/app/public/wp-content/themes/soulwave-child"
 ./tools/pull-from-live.sh     # has live drifted ahead of you?
 # edit, then:
 git add -A && git commit -m "what changed and why"
