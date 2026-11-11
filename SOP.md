@@ -1017,6 +1017,34 @@ cd soulwave-child && rm -rf .git && find . -name '._*' -delete
 
 ---
 
+## 23. Verified on 9 November 2026
+
+Checked on the live site, not assumed. Where a check needed a test order or
+test cart, it was made on the server with all email sending blocked, then
+deleted.
+
+| Area | What was checked | Result |
+|---|---|---|
+| Catalogue | 8 kits load, prices ₹999 / ₹899 (₹1,099 struck), Combo ₹1,349 / ₹1,249 | pass |
+| New designs | Dino-mite, Lovebug, Purrfectly, Cosmic Dreams: own photo, own description, no copied reviews, 50 panels, purchasable | pass |
+| Combo | picker shows all 7 designs; gallery strip kit contents, designs, Combo last; picking moves the gallery; zoom opens the photo on screen | pass |
+| You May Also Like | Combo first, then Lovebug, Purrfectly, Butterfly Bloom, never the page itself | pass |
+| Buy 2 Get 1 Free | 3 new kits: ₹2,897 becomes ₹1,998, cheapest free; Magic Checkout popup shows the saving and charges the discounted amount; paid order records the coupon and a refund note | pass |
+| Store credit with the offer | refused in cart and in the popup with the saved-for-next-time line | pass |
+| Buy now | keeps what is already in the cart; popup opens for the whole cart; a Combo keeps both designs | pass |
+| Side cart | add, −, +, bin, suggestions, totals, offer messages, empty state | pass |
+| Tracking | ViewContent, AddToCart, InitiateCheckout fire in the browser on cached pages; Purchase fires once with the paid amount | pass |
+| Cache | public pages 10 hours; ad links with fbclid / utm served from cache in about 0.05s | pass |
+| Payments safety | Razorpay webhook set up; guest orders never attached to a staff account or an unproved popup account | pass |
+| Abandoned cart | a paid order clears every pending reminder for that email | pass |
+| Crawlers | robots.txt, sitemap, llms.txt (7 designs listed), canonical links, product schema | pass |
+| Share previews | kit pages and homepage correct; eight other pages pending | open |
+| A real payment | not yet made | open |
+
+What is still open is listed in section 22.
+
+---
+
 # Appendix A: every email, in full
 
 The actual words, as deployed on 7 November 2026. Where a value is filled in
@@ -1604,31 +1632,3 @@ The panel says **"No phone number on this order, so nothing can be sent."**
 and shows nothing else. A gift recipient's number that is not an Indian
 mobile is refused outright, with the reason in red on the order, because a
 typo here messages a stranger.
-
----
-
-## 23. Verified on 9 November 2026
-
-Checked on the live site, not assumed. Where a check needed a test order or
-test cart, it was made on the server with all email sending blocked, then
-deleted.
-
-| Area | What was checked | Result |
-|---|---|---|
-| Catalogue | 8 kits load, prices ₹999 / ₹899 (₹1,099 struck), Combo ₹1,349 / ₹1,249 | pass |
-| New designs | Dino-mite, Lovebug, Purrfectly, Cosmic Dreams: own photo, own description, no copied reviews, 50 panels, purchasable | pass |
-| Combo | picker shows all 7 designs; gallery strip kit contents, designs, Combo last; picking moves the gallery; zoom opens the photo on screen | pass |
-| You May Also Like | Combo first, then Lovebug, Purrfectly, Butterfly Bloom, never the page itself | pass |
-| Buy 2 Get 1 Free | 3 new kits: ₹2,897 becomes ₹1,998, cheapest free; Magic Checkout popup shows the saving and charges the discounted amount; paid order records the coupon and a refund note | pass |
-| Store credit with the offer | refused in cart and in the popup with the saved-for-next-time line | pass |
-| Buy now | keeps what is already in the cart; popup opens for the whole cart; a Combo keeps both designs | pass |
-| Side cart | add, −, +, bin, suggestions, totals, offer messages, empty state | pass |
-| Tracking | ViewContent, AddToCart, InitiateCheckout fire in the browser on cached pages; Purchase fires once with the paid amount | pass |
-| Cache | public pages 10 hours; ad links with fbclid / utm served from cache in about 0.05s | pass |
-| Payments safety | Razorpay webhook set up; guest orders never attached to a staff account or an unproved popup account | pass |
-| Abandoned cart | a paid order clears every pending reminder for that email | pass |
-| Crawlers | robots.txt, sitemap, llms.txt (7 designs listed), canonical links, product schema | pass |
-| Share previews | kit pages and homepage correct; eight other pages pending | open |
-| A real payment | not yet made | open |
-
-What is still open is listed in section 22.
