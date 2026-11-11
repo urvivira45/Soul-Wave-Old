@@ -1,4 +1,0 @@
-2026-10-14T07:45:22+00:00 NOTICE Email "customer_new_account" for user #0 not sent: no_recipient CONTEXT: {"email_type":"customer_new_account","status":"skipped","recipient":"guest","reason":"no_recipient","user":0}
-2026-10-14T09:07:37+00:00 INFO Email "customer_completed_order" for order #815 sent CONTEXT: {"email_type":"customer_completed_order","status":"sent","recipient":"guest","order":815}
-2026-10-14T09:07:38+00:00 INFO Email "new_order" for order #815 sent CONTEXT: {"email_type":"new_order","status":"sent","recipient":"urvi","order":815}
-2026-10-14T09:46:20+00:00 NOTICE Email "customer_new_account" for user #0 not sent: no_recipient CONTEXT: {"email_type":"customer_new_account","status":"skipped","recipient":"guest","reason":"no_recipient","user":0}
