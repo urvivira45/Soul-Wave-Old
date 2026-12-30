@@ -1,0 +1,50 @@
+.DS_Store
+.claude/
+PROPOSED-settings.local.json
+
+# Urvi's new product and workshop photos, and the SOP PDF, live in
+# soulwave-ecom (docs/photos, docs/pdf) where they are committed. They sit in
+# this folder too so she can open them, but this repo is the archive of the
+# two old sites and does not carry them (30 December 2026).
+Soul Wave - SOP.pdf
+landing-page/images/Design4.jpg
+landing-page/images/Design5.jpg
+landing-page/images/Design6.jpg
+landing-page/images/Design7.jpg
+landing-page/Google Sheet script - paste this.txt
+landing-page/images/_renamed-8-dec-2026.txt
+landing-page/images/all-7-designs-v2.jpg
+landing-page/images/all-7-designs-v3.jpg
+landing-page/images/beaded-mushroom-hoop.JPG
+landing-page/images/beaded-paw-hoop-in-hand.HEIC
+landing-page/images/beaded-sunset-sea-hoop-in-hand.JPG
+landing-page/images/beaded-tapestry-goldfish.jpg
+landing-page/images/bedazzled-cherry-coaster-in-hand.JPG
+landing-page/images/bedazzling-table-bead-bowls.HEIC
+landing-page/images/bedazzling-workshop-coasters.HEIC
+landing-page/images/decorate-your-wall-v3.jpg
+landing-page/images/new-to-punch-needle.jpg
+landing-page/images/others-vs-soul-wave-lovebug-matched.jpg
+landing-page/images/others-vs-soul-wave-v2.jpg
+landing-page/images/punch-needle-flower-closeup.JPG
+landing-page/images/reel-cover-birthday-eve-crafting.jpg
+landing-page/images/reel-cover-everyday-evening-ritual.jpg
+landing-page/images/reel-cover-first-diy-kit.jpg
+landing-page/images/reel-cover-moment-of-calm.jpg
+landing-page/images/reel-cover-new-hobby.jpg
+landing-page/images/reel-cover-package-excited.jpg
+landing-page/images/rope-flower-canvas.JPG
+landing-page/images/rope-painting-mountains-canvas.jpg
+landing-page/images/tangled-in-trouble-matched.jpg
+landing-page/images/tangled-in-trouble-v4.jpg
+landing-page/images/whats-inside-your-kit-matched.jpg
+landing-page/images/workshop-beads-table-closeup.HEIC
+landing-page/images/workshop-cafe-group-hoops.HEIC
+landing-page/images/workshop-cafe-wide.JPG
+landing-page/images/workshop-group-at-table.HEIC
+landing-page/images/workshop-group-showing-hoops.HEIC
+landing-page/images/workshop-host-guiding-table.JPG
+landing-page/images/workshop-long-table-making.HEIC
+landing-page/images/workshop-screenshot-cafe.PNG
+landing-page/images/workshop-table-from-above.JPG
+landing-page/images/workshop-tables-styled-before.HEIC
